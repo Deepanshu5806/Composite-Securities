@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Intelligence & Research — Composite Securities</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        /* ==================== HERO ==================== */
+        .insights-hero{min-height:auto;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 40px 36px}
+        .insights-hero .hero-bg{position:absolute;inset:0;z-index:0}
+        .insights-hero .hero-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(37,99,235,.12) 0%,transparent 50%),radial-gradient(ellipse at 70% 60%,rgba(249,115,22,.1) 0%,transparent 40%)}
+        .insights-hero .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px}
+        .insights-hero .hero-content{position:relative;z-index:2;max-width:var(--max-w);margin:0 auto;width:100%;text-align:center}
+        .insights-hero .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-full);font-size:13px;color:var(--orange-300);margin-bottom:28px}
+        .insights-hero .hero-badge .dot{width:8px;height:8px;background:var(--green-400);border-radius:50%;animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+        .insights-hero h1{font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:14px}
+        .insights-hero .hero-sub{font-size:17px;color:var(--gray-400);max-width:620px;margin:0 auto 20px;line-height:1.7}
+        .hero-nav-pills{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+        .hero-nav-pills a{padding:10px 22px;border-radius:var(--radius-full);background:var(--glass);border:1px solid var(--glass-border);font-size:13px;font-weight:600;color:var(--gray-300);transition:all var(--transition-base)}
+        .hero-nav-pills a:hover,.hero-nav-pills a.active{background:rgba(249,115,22,.12);border-color:var(--orange-400);color:var(--orange-400)}
+
+        /* ==================== NEWS GRID ==================== */
+        .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+        .news-card{border-radius:var(--radius-xl);overflow:hidden;background:var(--glass);border:1px solid var(--glass-border);transition:all .4s cubic-bezier(.4,0,.2,1)}
+        .news-card:hover{transform:translateY(-6px);border-color:var(--glass-border-hover);box-shadow:var(--shadow-card-hover)}
+        .news-card-img{height:140px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+        .news-card-img .n-icon{font-size:44px;opacity:.4;position:relative;z-index:1}
+        .news-card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,39,.95) 0%,transparent 60%)}
+        .news-card-body{padding:20px}
+        .news-tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:4px 12px;border-radius:var(--radius-full);margin-bottom:12px}
+        .tag-analysis{background:rgba(37,99,235,.15);color:var(--blue-glow)}
+        .tag-stocks{background:rgba(16,185,129,.15);color:var(--green-400)}
+        .tag-sector{background:rgba(139,92,246,.15);color:#a78bfa}
+        .tag-economy{background:rgba(245,158,11,.15);color:var(--gold)}
+        .tag-ipo{background:rgba(249,115,22,.15);color:var(--orange-300)}
+        .tag-global{background:rgba(6,182,212,.15);color:#22d3ee}
+        .news-card h3{font-size:17px;font-weight:700;line-height:1.4;margin-bottom:8px}
+        .news-card p{font-size:13px;color:var(--gray-400);line-height:1.6;margin-bottom:16px}
+        .news-meta{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--glass-border);font-size:12px;color:var(--gray-500)}
+        .news-meta .author{display:flex;align-items:center;gap:6px}
+        .news-meta .author i{color:var(--orange-400);font-size:10px}
+
+        /* ==================== RESEARCH REPORTS ==================== */
+        .reports-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+        .report-card{border-radius:var(--radius-xl);overflow:hidden;background:var(--glass);border:1px solid var(--glass-border);transition:all .4s cubic-bezier(.4,0,.2,1);position:relative}
+        .report-card:hover{transform:translateY(-6px);border-color:var(--glass-border-hover);box-shadow:var(--shadow-card-hover)}
+        .report-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange-500),var(--orange-400),var(--gold));opacity:0;transition:opacity .4s}
+        .report-card:hover::before{opacity:1}
+        .report-badge{position:absolute;top:16px;right:16px;padding:4px 12px;border-radius:var(--radius-full);background:linear-gradient(135deg,var(--orange-500),var(--orange-400));font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;z-index:2}
+        .report-header{height:120px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+        .report-header .r-icon{font-size:48px;opacity:.35;position:relative;z-index:1}
+        .report-header::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,39,.9) 0%,transparent 50%)}
+        .report-body{padding:20px}
+        .report-type{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--orange-400);margin-bottom:10px}
+        .report-card h3{font-size:16px;font-weight:700;line-height:1.4;margin-bottom:8px}
+        .report-card .desc{font-size:13px;color:var(--gray-400);line-height:1.6;margin-bottom:16px}
+        .report-footer{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--glass-border)}
+        .report-date{font-size:11px;color:var(--gray-500)}
+        .report-dl{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--orange-500),var(--orange-400));font-size:12px;font-weight:600;color:var(--white);transition:all var(--transition-base);box-shadow:0 4px 15px rgba(249,115,22,.2)}
+        .report-dl:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(249,115,22,.35)}
+
+        /* ==================== IPO SECTION ==================== */
+        .ipo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+        .ipo-card{border-radius:var(--radius-xl);padding:28px;background:var(--glass);border:1px solid var(--glass-border);transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+        .ipo-card:hover{transform:translateY(-6px);border-color:var(--glass-border-hover);box-shadow:var(--shadow-card-hover)}
+        .ipo-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green-500),var(--green-400))}
+        .ipo-status{display:inline-block;padding:4px 12px;border-radius:var(--radius-full);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:16px}
+        .ipo-status.upcoming{background:rgba(245,158,11,.15);color:var(--gold)}
+        .ipo-status.open{background:rgba(16,185,129,.15);color:var(--green-400)}
+        .ipo-status.closed{background:rgba(239,68,68,.15);color:var(--red-400)}
+        .ipo-card h3{font-size:18px;font-weight:700;margin-bottom:4px}
+        .ipo-card .ipo-sector{font-size:12px;color:var(--gray-500);margin-bottom:16px}
+        .ipo-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+        .ipo-detail{padding:10px;background:rgba(255,255,255,.02);border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.04)}
+        .ipo-detail .label{font-size:10px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+        .ipo-detail .value{font-size:14px;font-weight:700}
+        .ipo-gmp{display:flex;align-items:center;gap:6px;padding:10px 14px;background:rgba(16,185,129,.08);border-radius:var(--radius-sm);border:1px solid rgba(16,185,129,.15);margin-bottom:16px}
+        .ipo-gmp .gmp-label{font-size:11px;color:var(--gray-400)}
+        .ipo-gmp .gmp-value{font-size:14px;font-weight:700;color:var(--green-400);margin-left:auto}
+        .ipo-sub-bar{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;margin-bottom:6px}
+        .ipo-sub-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green-500),var(--green-400))}
+        .ipo-sub-text{font-size:11px;color:var(--gray-500);display:flex;justify-content:space-between}
+
+        /* ==================== GAINERS / LOSERS ==================== */
+        .gl-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+        .gl-card{border-radius:var(--radius-xl);overflow:hidden;background:var(--glass);border:1px solid var(--glass-border)}
+        .gl-header{display:flex;align-items:center;gap:10px;padding:20px 24px;border-bottom:1px solid var(--glass-border)}
+        .gl-header .gl-icon{width:36px;height:36px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:16px}
+        .gl-header .gl-icon.green{background:rgba(16,185,129,.12);color:var(--green-400)}
+        .gl-header .gl-icon.red{background:rgba(239,68,68,.12);color:var(--red-400)}
+        .gl-header h3{font-size:16px;font-weight:700}
+        .gl-table{width:100%}
+        .gl-table tr{border-bottom:1px solid rgba(255,255,255,.04)}
+        .gl-table tr:last-child{border-bottom:none}
+        .gl-table td{padding:14px 24px;font-size:13px;font-weight:500}
+        .gl-table td:first-child{font-weight:600;color:var(--white)}
+        .gl-table td:nth-child(2){color:var(--gray-300);text-align:right}
+        .gl-table td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+        .gl-table .up{color:var(--green-400)}
+        .gl-table .down{color:var(--red-400)}
+        .gl-table tr:hover{background:rgba(255,255,255,.02)}
+
+        /* ==================== MARKET OUTLOOK ==================== */
+        .outlook-card{border-radius:var(--radius-xl);overflow:hidden;background:var(--glass);border:1px solid var(--glass-border);display:grid;grid-template-columns:1fr 1fr;gap:0}
+        .outlook-left{padding:40px;border-right:1px solid var(--glass-border)}
+        .outlook-right{padding:40px}
+        .outlook-period{display:inline-flex;gap:8px;margin-bottom:24px}
+        .outlook-pill{padding:8px 20px;border-radius:var(--radius-full);font-size:13px;font-weight:600;background:var(--glass);border:1px solid var(--glass-border);color:var(--gray-400);cursor:pointer;transition:all var(--transition-base)}
+        .outlook-pill.active{background:rgba(249,115,22,.12);border-color:var(--orange-400);color:var(--orange-400)}
+        .outlook-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--orange-400);margin-bottom:12px}
+        .outlook-card h3{font-size:22px;font-weight:800;margin-bottom:12px;letter-spacing:-.5px}
+        .outlook-text{font-size:14px;color:var(--gray-400);line-height:1.8;margin-bottom:20px}
+        .outlook-levels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+        .outlook-level{padding:14px;background:rgba(255,255,255,.02);border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.04);text-align:center}
+        .outlook-level .ol-label{font-size:10px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+        .outlook-level .ol-value{font-size:18px;font-weight:800}
+        .outlook-sentiment{display:flex;align-items:center;gap:16px;margin-top:24px;padding:16px;background:rgba(16,185,129,.06);border-radius:var(--radius-md);border:1px solid rgba(16,185,129,.12)}
+        .sentiment-icon{width:44px;height:44px;border-radius:var(--radius-md);background:rgba(16,185,129,.15);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--green-400)}
+        .sentiment-label{font-size:11px;color:var(--gray-400)}
+        .sentiment-value{font-size:16px;font-weight:700;color:var(--green-400)}
+        .outlook-indicators{display:flex;flex-direction:column;gap:14px}
+        .oi-item{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(255,255,255,.02);border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.04)}
+        .oi-item .oi-name{font-size:13px;font-weight:500;color:var(--gray-300)}
+        .oi-item .oi-value{font-size:13px;font-weight:700}
+        .oi-item .oi-signal{font-size:11px;font-weight:600;padding:3px 10px;border-radius:var(--radius-full)}
+        .oi-signal.bullish{background:rgba(16,185,129,.12);color:var(--green-400)}
+        .oi-signal.bearish{background:rgba(239,68,68,.12);color:var(--red-400)}
+        .oi-signal.neutral{background:rgba(245,158,11,.12);color:var(--gold)}
+
+        /* ==================== LEARNING / EDUCATION ==================== */
+        .learn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+        .learn-card{border-radius:var(--radius-xl);padding:32px;background:var(--glass);border:1px solid var(--glass-border);transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;text-align:center}
+        .learn-card:hover{transform:translateY(-6px);border-color:var(--glass-border-hover);box-shadow:var(--shadow-card-hover)}
+        .learn-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange-400),transparent);opacity:0;transition:opacity .4s}
+        .learn-card:hover::before{opacity:1}
+        .learn-icon{width:64px;height:64px;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 20px}
+        .learn-card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+        .learn-card p{font-size:13px;color:var(--gray-400);line-height:1.6;margin-bottom:16px}
+        .learn-card .learn-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--orange-400);transition:gap var(--transition-base)}
+        .learn-card:hover .learn-link{gap:10px}
+
+        /* ==================== BLOG ==================== */
+        .blog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+        .blog-card{border-radius:var(--radius-xl);overflow:hidden;background:var(--glass);border:1px solid var(--glass-border);transition:all .4s cubic-bezier(.4,0,.2,1)}
+        .blog-card:hover{transform:translateY(-6px);border-color:var(--glass-border-hover);box-shadow:var(--shadow-card-hover)}
+        .blog-img{height:160px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+        .blog-img .b-icon{font-size:36px;opacity:.35;position:relative;z-index:1}
+        .blog-img::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,39,.9) 0%,transparent 50%)}
+        .blog-body{padding:22px}
+        .blog-date{font-size:11px;color:var(--gray-500);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+        .blog-date i{color:var(--orange-400);font-size:10px}
+        .blog-card h3{font-size:15px;font-weight:700;line-height:1.4;margin-bottom:8px}
+        .blog-card p{font-size:13px;color:var(--gray-400);line-height:1.6}
+        .blog-read{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--orange-400);margin-top:12px;transition:gap var(--transition-base)}
+        .blog-card:hover .blog-read{gap:10px}
+
+        /* ==================== SUBSCRIBE CTA ==================== */
+        .subscribe-section{padding:48px 0;position:relative;overflow:hidden}
+        .subscribe-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(249,115,22,.08),transparent 60%)}
+        .subscribe-box{max-width:700px;margin:0 auto;text-align:center;position:relative;z-index:1}
+        .subscribe-box h2{font-size:clamp(28px,3.5vw,42px);font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+        .subscribe-box p{font-size:16px;color:var(--gray-400);margin-bottom:20px;line-height:1.7}
+        .subscribe-form{display:flex;gap:12px;max-width:500px;margin:0 auto 20px}
+        .subscribe-form input{flex:1;padding:14px 20px;border-radius:var(--radius-md);background:var(--glass);border:1px solid var(--glass-border);color:var(--white);font-size:14px;outline:none;transition:border-color var(--transition-base)}
+        .subscribe-form input::placeholder{color:var(--gray-500)}
+        .subscribe-form input:focus{border-color:var(--orange-400)}
+        .subscribe-form button{padding:14px 28px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--orange-500),var(--orange-400));color:var(--white);font-size:14px;font-weight:600;border:none;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-glow-orange);transition:all var(--transition-base)}
+        .subscribe-form button:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(249,115,22,.4)}
+        .subscribe-note{font-size:12px;color:var(--gray-500)}
+
+        /* ==================== RESPONSIVE ==================== */
+        @media(max-width:1024px){
+            .news-grid,.reports-grid,.ipo-grid,.learn-grid{grid-template-columns:1fr 1fr}
+            .blog-grid{grid-template-columns:1fr 1fr}
+            .gl-grid{grid-template-columns:1fr}
+            .outlook-card{grid-template-columns:1fr}
+            .outlook-left{border-right:none;border-bottom:1px solid var(--glass-border)}
+        }
+        @media(max-width:768px){
+            .insights-hero{padding:96px 16px 28px}
+            .news-grid,.reports-grid,.ipo-grid,.learn-grid,.blog-grid{grid-template-columns:1fr}
+            .subscribe-form{flex-direction:column}
+            .outlook-levels{grid-template-columns:1fr}
+        }
+    </style>
+    <script>
+    // Prevent flash of wrong theme
+    (function(){
+        var t = localStorage.getItem('cs-theme');
+        if(!t) t = window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+    })();
+    </script>
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="ticker-bar">
+<!-- TradingView Widget BEGIN -->
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{
+  "symbols": [
+    {"description":"RELIANCE","proName":"BSE:RELIANCE"},
+    {"description":"TCS","proName":"BSE:TCS"},
+    {"description":"HDFC BANK","proName":"BSE:HDFCBANK"},
+    {"description":"INFOSYS","proName":"BSE:INFY"},
+    {"description":"ICICI BANK","proName":"BSE:ICICIBANK"},
+    {"description":"BHARTI AIRTEL","proName":"BSE:BHARTIARTL"},
+    {"description":"ITC","proName":"BSE:ITC"},
+    {"description":"SBI","proName":"BSE:SBIN"},
+    {"description":"L&T","proName":"BSE:LT"},
+    {"description":"BAJAJ FINANCE","proName":"BSE:BAJFINANCE"},
+    {"description":"MARUTI","proName":"BSE:MARUTI"},
+    {"description":"ASIAN PAINTS","proName":"BSE:ASIANPAINT"},
+    {"description":"HUL","proName":"BSE:HINDUNILVR"},
+    {"description":"KOTAK BANK","proName":"BSE:KOTAKBANK"},
+    {"description":"WIPRO","proName":"BSE:WIPRO"},
+    {"description":"TATA MOTORS","proName":"BSE:TATAMOTORS"}
+  ],
+  "showSymbolLogo": true,
+  "isTransparent": true,
+  "displayMode": "adaptive",
+  "colorTheme": "dark",
+  "locale": "in"
+}
+</script>
+</div>
+<!-- TradingView Widget END -->
+</div>
+    <div class="nav-inner">
+        <a href="../index.html" class="nav-logo"><div class="logo-mark">CS</div><div class="logo-name">Composite<em>.</em></div></a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="products.html">Products</a>
+            <a href="platforms.html">Platforms</a>
+            <a href="insights.html" class="active">Insights</a>
+            <a href="other-services.html">Services</a>
+            <a href="support.html">Contact Us</a>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" aria-label="Toggle theme"><div class="toggle-thumb"><i class="fas fa-moon"></i></div></button>
+            <button class="nav-login">Client Login</button>
+            <a href="open-account.html" class="nav-cta">Open Account</a>
+        </div>
+        <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+    <button class="close-btn" id="mobileClose"><i class="fas fa-times"></i></button>
+    <a href="../index.html">Home</a><a href="about.html">About</a><a href="products.html">Products</a>
+    <a href="platforms.html">Platforms</a><a href="insights.html">Insights</a><a href="other-services.html">Services</a><a href="support.html">Contact Us</a>
+    <a href="open-account.html" class="btn btn-primary btn-lg" style="margin-top:16px">Open Account</a>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section class="insights-hero">
+    <div class="hero-bg"><div class="hero-grid"></div></div>
+    <div class="hero-content">
+        <div class="hero-badge"><div class="dot"></div> Live Research Feed</div>
+        <h1>Market Intelligence<br>& <span class="gradient-text">Research</span></h1>
+        <p class="hero-sub">Actionable insights, expert analysis, IPO updates, and educational resources to empower your investment decisions.</p>
+        <div class="hero-nav-pills">
+            <a href="#market-news" class="active"><i class="fas fa-newspaper"></i> Market News</a>
+            <a href="#research-reports"><i class="fas fa-file-alt"></i> Reports</a>
+            <a href="#ipo-updates"><i class="fas fa-rocket"></i> IPO Updates</a>
+            <a href="#gainers-losers"><i class="fas fa-chart-line"></i> Gainers/Losers</a>
+            <a href="#market-outlook"><i class="fas fa-compass"></i> Outlook</a>
+            <a href="#learning"><i class="fas fa-graduation-cap"></i> Learn</a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== MARKET NEWS ==================== -->
+<section class="section bg-grad-1" id="market-news">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-newspaper"></i> Market News</div>
+            <h2 class="section-title">Latest Market<br>Updates</h2>
+            <p class="section-subtitle">Stay informed with curated market analysis and breaking financial news.</p>
+        </div>
+        <div class="news-grid">
+            <!-- News Card 1 -->
+            <div class="news-card reveal">
+                <div class="news-card-img" style="background:linear-gradient(135deg,#0f2027,#2c5364)">
+                    <i class="fas fa-chart-area n-icon" style="color:var(--blue-glow)"></i>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag tag-analysis">Market Analysis</span>
+                    <h3>Nifty Crosses 25,000: Technical Breakdown of the Rally</h3>
+                    <p>A deep dive into the support-resistance levels, FII flows, and sectoral rotation driving the index higher.</p>
+                    <div class="news-meta">
+                        <span class="author"><i class="fas fa-circle"></i> Research Desk</span>
+                        <span>5 min read</span>
+                    </div>
+                </div>
+            </div>
+            <!-- News Card 2 -->
+            <div class="news-card reveal reveal-delay-1">
+                <div class="news-card-img" style="background:linear-gradient(135deg,#1a2355,#2d3561)">
+                    <i class="fas fa-bolt n-icon" style="color:var(--green-400)"></i>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag tag-stocks">Stock Picks</span>
+                    <h3>5 Undervalued Mid-Caps Poised for Breakout in Q2</h3>
+                    <p>Fundamentally strong mid-cap stocks trading below intrinsic value with strong momentum signals.</p>
+                    <div class="news-meta">
+                        <span class="author"><i class="fas fa-circle"></i> Equity Analyst</span>
+                        <span>8 min read</span>
+                    </div>
+                </div>
+            </div>
+            <!-- News Card 3 -->
+            <div class="news-card reveal reveal-delay-2">
+                <div class="news-card-img" style="background:linear-gradient(135deg,#1e3c72,#2a5298)">
+                    <i class="fas fa-industry n-icon" style="color:#a78bfa"></i>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag tag-sector">Sector Report</span>
+                    <h3>IT Sector Outlook: Recovery on the Horizon After Weak Quarter</h3>
+                    <p>Deal pipeline analysis, margin trends, and top picks across large, mid, and small cap IT companies.</p>
+                    <div class="news-meta">
+                        <span class="author"><i class="fas fa-circle"></i> Sector Analyst</span>
+                        <span>10 min read</span>
+                    </div>
+                </div>
+            </div>
+            <!-- News Card 4 -->
+            <div class="news-card reveal reveal-delay-1">
+                <div class="news-card-img" style="background:linear-gradient(135deg,#0a192f,#20232a)">
+                    <i class="fas fa-landmark n-icon" style="color:var(--gold)"></i>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag tag-economy">Economy</span>
+                    <h3>RBI Policy Review: Rate Cut Expectations and Bond Market Impact</h3>
+                    <p>Analyzing inflation trajectory, GDP growth forecasts, and implications for equity and debt markets.</p>
+                    <div class="news-meta">
+                        <span class="author"><i class="fas fa-circle"></i> Macro Desk</span>
+                        <span>6 min read</span>
+                    </div>
+                </div>
+            </div>
+            <!-- News Card 5 -->
+            <div class="news-card reveal reveal-delay-2">
+                <div class="news-card-img" style="background:linear-gradient(135deg,#141e30,#243b55)">
+                    <i class="fas fa-rocket n-icon" style="color:var(--orange-300)"></i>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag tag-ipo">IPO Analysis</span>
+                    <h3>Upcoming Mega IPO: Detailed Valuation and Subscription Strategy</h3>
+                    <p>Financial analysis, peer comparison, grey market premium tracking and allotment probability estimates.</p>
+                    <div class="news-meta">
+                        <span class="author"><i class="fas fa-circle"></i> IPO Desk</span>
+                        <span>7 min read</span>
+                    </div>
+                </div>
+            </div>
+            <!-- News Card 6 -->
+            <div class="news-card reveal reveal-delay-3">
+                <div class="news-card-img" style="background:linear-gradient(135deg,#0d253f,#01579b)">
+                    <i class="fas fa-globe n-icon" style="color:#22d3ee"></i>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag tag-global">Global Markets</span>
+                    <h3>US Fed, China Recovery, and What It Means for Indian Markets</h3>
+                    <p>Correlation analysis of global cues, DII/FII flows, and portfolio hedging strategies for investors.</p>
+                    <div class="news-meta">
+                        <span class="author"><i class="fas fa-circle"></i> Global Desk</span>
+                        <span>6 min read</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== RESEARCH REPORTS ==================== -->
+<section class="section bg-navy-800" id="research-reports">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-file-alt"></i> Research Reports</div>
+            <h2 class="section-title">Premium Research<br>& Reports</h2>
+            <p class="section-subtitle">Institutional-grade research reports backed by decades of market expertise.</p>
+        </div>
+        <div class="reports-grid">
+            <div class="report-card reveal">
+                <span class="report-badge">Premium</span>
+                <div class="report-header" style="background:linear-gradient(135deg,#0a1628,#1a2d50)">
+                    <i class="fas fa-chart-bar r-icon" style="color:var(--blue-glow)"></i>
+                </div>
+                <div class="report-body">
+                    <div class="report-type">Quarterly Report</div>
+                    <h3>Q4 FY26 Earnings Preview: Nifty 50 Companies</h3>
+                    <p class="desc">Revenue, PAT estimates, and sector-wise margin analysis for all Nifty constituents.</p>
+                    <div class="report-footer">
+                        <span class="report-date"><i class="fas fa-calendar"></i> May 2026</span>
+                        <a href="#" class="report-dl"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+            </div>
+            <div class="report-card reveal reveal-delay-1">
+                <span class="report-badge">New</span>
+                <div class="report-header" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">
+                    <i class="fas fa-microscope r-icon" style="color:var(--orange-300)"></i>
+                </div>
+                <div class="report-body">
+                    <div class="report-type">Sector Deep Dive</div>
+                    <h3>Banking & Financial Services: NPA Trends and Credit Growth</h3>
+                    <p class="desc">Detailed analysis of asset quality, NIM compression, and fintech disruption across BFSI.</p>
+                    <div class="report-footer">
+                        <span class="report-date"><i class="fas fa-calendar"></i> May 2026</span>
+                        <a href="#" class="report-dl"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+            </div>
+            <div class="report-card reveal reveal-delay-2">
+                <div class="report-header" style="background:linear-gradient(135deg,#0f2027,#203a43)">
+                    <i class="fas fa-balance-scale r-icon" style="color:var(--green-400)"></i>
+                </div>
+                <div class="report-body">
+                    <div class="report-type">Model Portfolio</div>
+                    <h3>Composite Model Portfolio: May 2026 Rebalancing Update</h3>
+                    <p class="desc">Monthly portfolio allocation changes with entry/exit rationale and risk-adjusted returns.</p>
+                    <div class="report-footer">
+                        <span class="report-date"><i class="fas fa-calendar"></i> May 2026</span>
+                        <a href="#" class="report-dl"><i class="fas fa-download"></i> Download</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== IPO UPDATES ==================== -->
+<section class="section bg-grad-2" id="ipo-updates">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-rocket"></i> IPO Updates</div>
+            <h2 class="section-title">Upcoming &<br>Active IPOs</h2>
+            <p class="section-subtitle">Track IPO dates, price bands, GMP, and subscription status in real-time.</p>
+        </div>
+        <div class="ipo-grid">
+            <div class="ipo-card reveal">
+                <span class="ipo-status open">Open Now</span>
+                <h3>Nexgen Digital Ltd</h3>
+                <div class="ipo-sector">Technology / SaaS Platform</div>
+                <div class="ipo-details">
+                    <div class="ipo-detail">
+                        <div class="label">Open Date</div>
+                        <div class="value">22 May 2026</div>
+                    </div>
+                    <div class="ipo-detail">
+                        <div class="label">Close Date</div>
+                        <div class="value">26 May 2026</div>
+                    </div>
+                    <div class="ipo-detail">
+                        <div class="label">Price Band</div>
+                        <div class="value" style="color:var(--orange-400)">&#8377;340 - &#8377;358</div>
+                    </div>
+                    <div class="ipo-detail">
+                        <div class="label">Lot Size</div>
+                        <div class="value">41 Shares</div>
+                    </div>
+                </div>
+                <div class="ipo-gmp">
+                    <span class="gmp-label">Grey Market Premium</span>
+                    <span class="gmp-value">+&#8377;85 (23.7%)</span>
+                </div>
+                <div class="ipo-sub-bar"><div class="ipo-sub-fill" style="width:74%"></div></div>
+                <div class="ipo-sub-text"><span>Subscription: 4.2x</span><span>Day 2 of 3</span></div>
+            </div>
+            <div class="ipo-card reveal reveal-delay-1">
+                <span class="ipo-status upcoming">Upcoming</span>
+                <h3>GreenVolt Energy Ltd</h3>
+                <div class="ipo-sector">Renewable Energy / Solar EPC</div>
+                <div class="ipo-details">
+                    <div class="ipo-detail">
+                        <div class="label">Open Date</div>
+                        <div class="value">28 May 2026</div>
+                    </div>
+                    <div class="ipo-detail">
+                        <div class="label">Close Date</div>
+                        <div class="value">30 May 2026</div>
+                    </div>
+                    <div class="ipo-detail">
+                        <div class="label">Price Band</div>
+                        <div class="value" style="color:var(--orange-400)">&#8377;520 - &#8377;548</div>
+                    </div>
+                    <div class="ipo-detail">
+                        <div class="label">Lot Size</div>
+                        <div class="value">27 Shares</div>
+                    </div>
+                </div>
+                <div class="ipo-gmp">
+                    <span class="gmp-label">Grey Market Premium</span>
+                    <span class="gmp-value">+&#8377;120 (21.9%)</span>
+                </div>
+                <div class="ipo-sub-bar"><div class="ipo-sub-fill" style="width:0%"></div></div>
+                <div class="ipo-sub-text"><span>Subscription: Not yet open</span><span>Opens in 5 days</span></div>
+            </div>
+            <div class="ipo-card reveal reveal-delay-2">
+                <span class="ipo-status closed">Closed</span>
+                <h3>Bharat Meditech Ltd</h3>
+                <div class="ipo-sector">Healthcare / Medical Devices</div>
+                <div class="ipo-details">
+                    <div class="ipo-detail">
+                        <div class="label">Open Date</div>
+                        <div class="value">15 May 2026</div>
+                    </div>
+                    <div class="ipo-detail">
+                        <div class="label">Close Date</div>
+                        <div class="value">19 May 2026</div>
+                    </div>
+                    <div class="ipo-detail">
+                        <div class="label">Price Band</div>
+                        <div class="value" style="color:var(--orange-400)">&#8377;180 - &#8377;195</div>
+                    </div>
+                    <div class="ipo-detail">
+                        <div class="label">Listing Date</div>
+                        <div class="value">23 May 2026</div>
+                    </div>
+                </div>
+                <div class="ipo-gmp">
+                    <span class="gmp-label">Grey Market Premium</span>
+                    <span class="gmp-value">+&#8377;42 (21.5%)</span>
+                </div>
+                <div class="ipo-sub-bar"><div class="ipo-sub-fill" style="width:100%"></div></div>
+                <div class="ipo-sub-text"><span>Subscription: 18.6x</span><span>Allotment pending</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TOP GAINERS / LOSERS ==================== -->
+<section class="section bg-navy-800" id="gainers-losers">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-exchange-alt"></i> Market Movers</div>
+            <h2 class="section-title">Top Gainers<br>& Losers</h2>
+            <p class="section-subtitle">Today's best and worst performing stocks across NSE.</p>
+        </div>
+        <div class="gl-grid reveal">
+            <!-- Gainers -->
+            <div class="gl-card">
+                <div class="gl-header">
+                    <div class="gl-icon green"><i class="fas fa-arrow-trend-up"></i></div>
+                    <h3>Top Gainers</h3>
+                </div>
+                <table class="gl-table">
+                    <tr><td>BAJAJ FINSERV</td><td>&#8377;1,892.40</td><td class="up"><i class="fas fa-caret-up"></i> +4.52%</td></tr>
+                    <tr><td>ADANI PORTS</td><td>&#8377;1,345.70</td><td class="up"><i class="fas fa-caret-up"></i> +3.87%</td></tr>
+                    <tr><td>TATA MOTORS</td><td>&#8377;987.25</td><td class="up"><i class="fas fa-caret-up"></i> +3.24%</td></tr>
+                    <tr><td>POWER GRID</td><td>&#8377;342.60</td><td class="up"><i class="fas fa-caret-up"></i> +2.98%</td></tr>
+                    <tr><td>SBI</td><td>&#8377;845.15</td><td class="up"><i class="fas fa-caret-up"></i> +2.61%</td></tr>
+                    <tr><td>BHARTI AIRTEL</td><td>&#8377;1,678.90</td><td class="up"><i class="fas fa-caret-up"></i> +2.35%</td></tr>
+                    <tr><td>RELIANCE</td><td>&#8377;2,945.80</td><td class="up"><i class="fas fa-caret-up"></i> +2.10%</td></tr>
+                </table>
+            </div>
+            <!-- Losers -->
+            <div class="gl-card">
+                <div class="gl-header">
+                    <div class="gl-icon red"><i class="fas fa-arrow-trend-down"></i></div>
+                    <h3>Top Losers</h3>
+                </div>
+                <table class="gl-table">
+                    <tr><td>WIPRO</td><td>&#8377;432.80</td><td class="down"><i class="fas fa-caret-down"></i> -3.14%</td></tr>
+                    <tr><td>ASIAN PAINTS</td><td>&#8377;2,567.40</td><td class="down"><i class="fas fa-caret-down"></i> -2.87%</td></tr>
+                    <tr><td>CIPLA</td><td>&#8377;1,423.55</td><td class="down"><i class="fas fa-caret-down"></i> -2.32%</td></tr>
+                    <tr><td>HERO MOTO</td><td>&#8377;4,789.20</td><td class="down"><i class="fas fa-caret-down"></i> -1.95%</td></tr>
+                    <tr><td>NESTLE</td><td>&#8377;2,345.60</td><td class="down"><i class="fas fa-caret-down"></i> -1.78%</td></tr>
+                    <tr><td>HINDALCO</td><td>&#8377;567.30</td><td class="down"><i class="fas fa-caret-down"></i> -1.45%</td></tr>
+                    <tr><td>HDFC BANK</td><td>&#8377;1,678.25</td><td class="down"><i class="fas fa-caret-down"></i> -0.40%</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== MARKET OUTLOOK ==================== -->
+<section class="section bg-grad-1" id="market-outlook">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-compass"></i> Market Outlook</div>
+            <h2 class="section-title">Weekly Market<br>Outlook</h2>
+            <p class="section-subtitle">Expert analysis on market direction, key levels, and trading strategies.</p>
+        </div>
+        <div class="outlook-card reveal">
+            <div class="outlook-left">
+                <div class="outlook-period">
+                    <span class="outlook-pill active">Weekly</span>
+                    <span class="outlook-pill">Monthly</span>
+                </div>
+                <div class="outlook-tag">Nifty 50 Analysis</div>
+                <h3>Markets Poised for Consolidation Near All-Time Highs</h3>
+                <p class="outlook-text">The benchmark indices are trading near record levels with mixed global cues. FII inflows have turned positive after three consecutive months of selling, while domestic institutional buying remains robust. Key events this week include US FOMC minutes and India's Q4 GDP data release. We expect range-bound action with a positive bias.</p>
+                <div class="outlook-levels">
+                    <div class="outlook-level">
+                        <div class="ol-label">Support</div>
+                        <div class="ol-value" style="color:var(--green-400)">24,500</div>
+                    </div>
+                    <div class="outlook-level">
+                        <div class="ol-label">Resistance</div>
+                        <div class="ol-value" style="color:var(--red-400)">25,200</div>
+                    </div>
+                    <div class="outlook-level">
+                        <div class="ol-label">Pivot</div>
+                        <div class="ol-value" style="color:var(--orange-400)">24,836</div>
+                    </div>
+                </div>
+                <div class="outlook-sentiment">
+                    <div class="sentiment-icon"><i class="fas fa-arrow-trend-up"></i></div>
+                    <div>
+                        <div class="sentiment-label">Overall Sentiment</div>
+                        <div class="sentiment-value">Cautiously Bullish</div>
+                    </div>
+                </div>
+            </div>
+            <div class="outlook-right">
+                <div class="outlook-tag">Key Indicators</div>
+                <h3 style="font-size:18px;margin-bottom:20px">Technical & Macro Signals</h3>
+                <div class="outlook-indicators">
+                    <div class="oi-item">
+                        <span class="oi-name">India VIX</span>
+                        <span class="oi-value">12.34</span>
+                        <span class="oi-signal bullish">Low Volatility</span>
+                    </div>
+                    <div class="oi-item">
+                        <span class="oi-name">Put-Call Ratio</span>
+                        <span class="oi-value">1.28</span>
+                        <span class="oi-signal bullish">Bullish</span>
+                    </div>
+                    <div class="oi-item">
+                        <span class="oi-name">Advance/Decline</span>
+                        <span class="oi-value">1,245 / 756</span>
+                        <span class="oi-signal bullish">Positive</span>
+                    </div>
+                    <div class="oi-item">
+                        <span class="oi-name">FII Net Flow</span>
+                        <span class="oi-value">+&#8377;2,340 Cr</span>
+                        <span class="oi-signal bullish">Buying</span>
+                    </div>
+                    <div class="oi-item">
+                        <span class="oi-name">DII Net Flow</span>
+                        <span class="oi-value">+&#8377;1,890 Cr</span>
+                        <span class="oi-signal bullish">Buying</span>
+                    </div>
+                    <div class="oi-item">
+                        <span class="oi-name">RSI (14)</span>
+                        <span class="oi-value">62.5</span>
+                        <span class="oi-signal neutral">Neutral</span>
+                    </div>
+                    <div class="oi-item">
+                        <span class="oi-name">MACD Signal</span>
+                        <span class="oi-value">Positive</span>
+                        <span class="oi-signal bullish">Buy</span>
+                    </div>
+                    <div class="oi-item">
+                        <span class="oi-name">200-DMA</span>
+                        <span class="oi-value">23,450</span>
+                        <span class="oi-signal bullish">Above</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== LEARNING / EDUCATION ==================== -->
+<section class="section bg-navy-800" id="learning">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-graduation-cap"></i> Learning Center</div>
+            <h2 class="section-title">Invest in Your<br>Knowledge</h2>
+            <p class="section-subtitle">Free educational resources to help you become a smarter investor.</p>
+        </div>
+        <div class="learn-grid">
+            <div class="learn-card reveal">
+                <div class="learn-icon icon-green"><i class="fas fa-seedling"></i></div>
+                <h3>Beginner's Guide to Investing</h3>
+                <p>Start your journey with fundamentals of stocks, mutual funds, and portfolio building strategies.</p>
+                <a href="#" class="learn-link">Start Learning <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="learn-card reveal reveal-delay-1">
+                <div class="learn-icon icon-orange"><i class="fas fa-play-circle"></i></div>
+                <h3>Video Tutorials</h3>
+                <p>Step-by-step video guides on platform usage, order types, charting tools, and trading strategies.</p>
+                <a href="#" class="learn-link">Watch Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="learn-card reveal reveal-delay-2">
+                <div class="learn-icon icon-blue"><i class="fas fa-chart-candlestick"></i></div>
+                <h3>Technical Analysis Course</h3>
+                <p>Master candlestick patterns, indicators, support-resistance, and chart-based trading strategies.</p>
+                <a href="#" class="learn-link">Enroll Free <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="learn-card reveal reveal-delay-1">
+                <div class="learn-icon icon-purple"><i class="fas fa-layer-group"></i></div>
+                <h3>Options Trading Masterclass</h3>
+                <p>Learn Greeks, strategy building, hedging techniques, and risk management for derivatives trading.</p>
+                <a href="#" class="learn-link">Start Course <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="learn-card reveal reveal-delay-2">
+                <div class="learn-icon icon-gold"><i class="fas fa-calculator"></i></div>
+                <h3>Financial Calculators</h3>
+                <p>SIP calculator, brokerage calculator, margin calculator, and goal-based planning tools.</p>
+                <a href="#" class="learn-link">Use Tools <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="learn-card reveal reveal-delay-3">
+                <div class="learn-icon icon-cyan"><i class="fas fa-book-open"></i></div>
+                <h3>Market Glossary</h3>
+                <p>Comprehensive A-Z glossary of financial terms, market jargon, and trading terminology explained simply.</p>
+                <a href="#" class="learn-link">Browse Terms <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== BLOG ==================== -->
+<section class="section bg-grad-2" id="blog">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-pen-nib"></i> Blog</div>
+            <h2 class="section-title">From the<br>Research Desk</h2>
+            <p class="section-subtitle">Thought leadership, market perspectives, and investment wisdom from our experts.</p>
+        </div>
+        <div class="blog-grid">
+            <div class="blog-card reveal">
+                <div class="blog-img" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">
+                    <i class="fas fa-chess-king b-icon" style="color:var(--orange-300)"></i>
+                </div>
+                <div class="blog-body">
+                    <div class="blog-date"><i class="fas fa-calendar"></i> 20 May 2026</div>
+                    <h3>The Art of Long-Term Compounding: Lessons from Indian Markets</h3>
+                    <p>How patience and disciplined investing in quality stocks can create lasting wealth.</p>
+                    <a href="#" class="blog-read">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="blog-card reveal reveal-delay-1">
+                <div class="blog-img" style="background:linear-gradient(135deg,#0f2027,#203a43)">
+                    <i class="fas fa-shield-halved b-icon" style="color:var(--green-400)"></i>
+                </div>
+                <div class="blog-body">
+                    <div class="blog-date"><i class="fas fa-calendar"></i> 16 May 2026</div>
+                    <h3>Risk Management Strategies Every Trader Must Know</h3>
+                    <p>Position sizing, stop-losses, and portfolio diversification techniques for volatile markets.</p>
+                    <a href="#" class="blog-read">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="blog-card reveal reveal-delay-2">
+                <div class="blog-img" style="background:linear-gradient(135deg,#141e30,#243b55)">
+                    <i class="fas fa-coins b-icon" style="color:var(--gold)"></i>
+                </div>
+                <div class="blog-body">
+                    <div class="blog-date"><i class="fas fa-calendar"></i> 12 May 2026</div>
+                    <h3>SIP vs Lumpsum: Data-Driven Analysis Over 20 Years</h3>
+                    <p>Comparing returns across market cycles and the optimal approach for retail investors.</p>
+                    <a href="#" class="blog-read">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="blog-card reveal reveal-delay-3">
+                <div class="blog-img" style="background:linear-gradient(135deg,#0d253f,#01579b)">
+                    <i class="fas fa-brain b-icon" style="color:#a78bfa"></i>
+                </div>
+                <div class="blog-body">
+                    <div class="blog-date"><i class="fas fa-calendar"></i> 8 May 2026</div>
+                    <h3>Behavioral Finance: Overcoming Cognitive Biases in Trading</h3>
+                    <p>Understanding loss aversion, anchoring bias, and herd mentality to make better decisions.</p>
+                    <a href="#" class="blog-read">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SUBSCRIBE CTA ==================== -->
+<section class="subscribe-section bg-navy-900">
+    <div class="container">
+        <div class="subscribe-box reveal">
+            <div class="section-tag" style="margin-bottom:24px"><i class="fas fa-bell"></i> Stay Updated</div>
+            <h2>Get Expert Research<br>in Your <span class="gradient-text">Inbox</span></h2>
+            <p>Subscribe to receive daily market briefs, weekly research reports, IPO alerts, and exclusive stock picks from our research desk.</p>
+            <div class="subscribe-form">
+                <input type="email" placeholder="Enter your email address">
+                <button type="button"><i class="fas fa-paper-plane"></i> Subscribe</button>
+            </div>
+            <p class="subscribe-note"><i class="fas fa-lock"></i> No spam. Unsubscribe anytime. We respect your privacy.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="margin-bottom:4px"><div class="logo-mark">CS</div><div class="logo-name">Composite Securities</div></div>
+                <p>India's trusted stock broking firm since 1995. Equity, derivatives, mutual funds, and depository services with cutting-edge technology.</p>
+                <div class="footer-contact-line"><i class="fas fa-map-marker-alt"></i> 307, Kanchenjunga Building, 18 Barakhamba Road, CP, New Delhi - 110001</div>
+                <div class="footer-contact-line"><i class="fas fa-phone-volume"></i> 011-43739600</div>
+                <div class="footer-contact-line"><i class="fas fa-envelope"></i> support@composite.co.in</div>
+                <div class="footer-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+            </div>
+            <div class="footer-col"><h4>Products</h4><a href="products.html">Equity Trading</a><a href="products.html">Futures & Options</a><a href="products.html">Mutual Funds</a><a href="products.html">Commodities</a><a href="products.html">Currency</a><a href="products.html">IPO</a><a href="products.html">Depository</a></div>
+            <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="about.html">Leadership</a><a href="about.html">Compliance</a><a href="support.html">Contact Us</a><a href="#">Partner With Us</a><a href="#">Careers</a></div>
+            <div class="footer-col"><h4>Resources</h4><a href="insights.html">Research Reports</a><a href="insights.html">Market News</a><a href="insights.html">Learning Center</a><a href="products.html">Calculators</a><a href="#">Stock Researcher</a><a href="support.html">Downloads</a></div>
+            <div class="footer-col"><h4>Support</h4><a href="support.html">Help Center</a><a href="open-account.html">Account Opening</a><a href="support.html">KYC Status</a><a href="support.html">ReKYC</a><a href="support.html">Investor Charter</a><a href="support.html">Grievance Portal</a></div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-disclaimer"><strong>Disclaimer:</strong> Investments in securities market are subject to market risks. Read all related documents carefully before investing. Composite Securities Limited | SEBI Reg: INZ000278838 | NSE/BSE Member | NSDL DP ID: IN302113 | CIN: U67120DL1995PLC070883. Registered Office: 307, Kanchenjunga Building, 18 Barakhamba Road, Connaught Place, New Delhi - 110001.</div>
+            <div class="footer-bottom-row">
+                <span>&copy; 2024 Composite Securities Limited. All rights reserved.</span>
+                <div class="footer-bottom-links"><a href="support.html">Privacy Policy</a><a href="support.html">Terms & Conditions</a><a href="support.html">Disclaimer</a><a href="support.html">Investor Complaints</a></div>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

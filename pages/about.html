@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — Composite Securities Limited | Since 1995</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        /* ========== HERO ========== */
+        .about-hero{min-height:auto;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 40px 40px}
+        .about-hero-bg{position:absolute;inset:0;z-index:0}
+        .about-hero-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(249,115,22,.12) 0%,transparent 50%),radial-gradient(ellipse at 70% 60%,rgba(37,99,235,.1) 0%,transparent 45%),radial-gradient(ellipse at 50% 90%,rgba(249,115,22,.06) 0%,transparent 50%)}
+        .about-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:60px 60px}
+        .about-hero-content{position:relative;z-index:2;max-width:var(--max-w);margin:0 auto;width:100%;text-align:center}
+        .about-hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-full);font-size:13px;color:var(--orange-300);margin-bottom:28px;animation:fadeUp .8s ease}
+        .about-hero h1{font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:14px;animation:fadeUp .8s ease .2s both}
+        .about-hero-sub{font-size:18px;color:var(--gray-400);max-width:640px;margin:0 auto 20px;line-height:1.7;animation:fadeUp .8s ease .4s both}
+        .about-hero-stats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;animation:fadeUp .8s ease .6s both}
+        .ah-stat{text-align:center}.ah-stat .num{font-size:38px;font-weight:800;background:linear-gradient(135deg,var(--orange-400),var(--orange-300));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.ah-stat .lbl{font-size:13px;color:var(--gray-500);margin-top:2px}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+        /* ========== STORY ========== */
+        .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+        .story-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:380px}
+        .story-emblem{width:240px;height:240px;border-radius:50%;background:linear-gradient(135deg,rgba(249,115,22,.1),rgba(37,99,235,.08));border:2px solid var(--glass-border);display:flex;align-items:center;justify-content:center;position:relative}
+        .story-emblem::before{content:'';position:absolute;inset:-20px;border-radius:50%;border:1px dashed rgba(249,115,22,.2);animation:spinSlow 30s linear infinite}
+        .story-emblem::after{content:'';position:absolute;inset:-44px;border-radius:50%;border:1px dashed rgba(37,99,235,.12);animation:spinSlow 45s linear infinite reverse}
+        @keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        .emblem-inner{text-align:center}
+        .emblem-inner .year{font-size:48px;font-weight:800;background:linear-gradient(135deg,var(--orange-400),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+        .emblem-inner .est{font-size:12px;color:var(--gray-400);text-transform:uppercase;letter-spacing:3px;margin-top:4px}
+        .story-float{position:absolute;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:14px 20px;font-size:13px;font-weight:600}
+        .story-float.sf1{top:10%;right:0;color:var(--green-400)}.story-float.sf2{bottom:10%;left:0;color:var(--blue-glow)}.story-float.sf3{bottom:30%;right:-10px;color:var(--orange-300)}
+        .story-text h3{font-size:28px;font-weight:800;margin-bottom:20px;letter-spacing:-.5px;line-height:1.2}
+        .story-text p{font-size:15px;color:var(--gray-400);line-height:1.8;margin-bottom:16px}
+        .story-highlights{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+        .sh-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gray-300)}
+        .sh-item .sh-dot{width:8px;height:8px;border-radius:50%;background:var(--orange-400);flex-shrink:0}
+
+        /* ========== TIMELINE ========== */
+        .timeline{position:relative;padding:20px 0}
+        .timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--orange-400),var(--blue-light),transparent);transform:translateX(-50%)}
+        .tl-item{display:flex;align-items:center;margin-bottom:45px;position:relative}
+        .tl-item:last-child{margin-bottom:0}
+        .tl-item:nth-child(odd){flex-direction:row-reverse}
+        .tl-content{width:44%;padding:28px 32px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);transition:all .4s ease}
+        .tl-content:hover{border-color:var(--glass-border-hover);box-shadow:var(--shadow-card-hover);transform:translateY(-4px)}
+        .tl-dot{position:absolute;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--orange-500),var(--orange-400));border:3px solid var(--navy-900);z-index:2;box-shadow:0 0 20px rgba(249,115,22,.4)}
+        .tl-year{font-size:14px;font-weight:800;color:var(--orange-400);margin-bottom:6px;letter-spacing:1px}
+        .tl-title{font-size:18px;font-weight:700;margin-bottom:6px}
+        .tl-desc{font-size:14px;color:var(--gray-400);line-height:1.6}
+        .tl-item:nth-child(odd) .tl-content{margin-right:auto;margin-left:6%}
+        .tl-item:nth-child(even) .tl-content{margin-left:auto;margin-right:6%}
+
+        /* ========== LEADERSHIP ========== */
+        .leadership-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+        .leader-card{text-align:center;padding:36px 24px;position:relative;overflow:hidden}
+        .leader-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--orange-400),transparent);opacity:0;transition:opacity .4s}
+        .leader-card:hover::before{opacity:1}
+        .leader-avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--navy-600),var(--navy-500));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;border:2px solid var(--glass-border);position:relative;overflow:hidden;transition:border-color .4s}
+        .leader-card:hover .leader-avatar{border-color:var(--orange-400)}
+        .leader-avatar i{font-size:36px;color:var(--gray-500)}
+        .leader-name{font-size:17px;font-weight:700;margin-bottom:4px}
+        .leader-role{font-size:13px;color:var(--orange-400);font-weight:600;margin-bottom:10px}
+        .leader-qual{font-size:12px;color:var(--gray-500);margin-bottom:4px}
+        .leader-exp{font-size:12px;color:var(--gray-400);font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:rgba(249,115,22,.08);border-radius:var(--radius-full);margin-top:8px}
+
+        /* ========== COMPLIANCE ========== */
+        .compliance-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+        .compliance-card{padding:36px}
+        .compliance-card h3{font-size:20px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+        .compliance-card h3 i{color:var(--orange-400)}
+        .reg-table{width:100%}
+        .reg-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--glass-border)}
+        .reg-row:last-child{border-bottom:none}
+        .reg-label{font-size:13px;color:var(--gray-400)}
+        .reg-value{font-size:14px;font-weight:600;color:var(--white);font-family:'SF Mono','Fira Code',monospace;letter-spacing:.5px}
+        .compliance-list{display:flex;flex-direction:column;gap:14px}
+        .compliance-item{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--gray-300);line-height:1.6}
+        .compliance-item .ci-icon{width:28px;height:28px;min-width:28px;border-radius:var(--radius-sm);background:rgba(16,185,129,.1);display:flex;align-items:center;justify-content:center;color:var(--green-400);font-size:12px;margin-top:2px}
+
+        /* ========== EXCHANGE LOGOS ========== */
+        .exchange-logos-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+        .ex-logo-card{text-align:center;padding:28px 16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);transition:all .4s ease}
+        .ex-logo-card:hover{border-color:var(--orange-400);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+        .ex-logo-icon{width:64px;height:64px;border-radius:16px;background:var(--glass-lg);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:22px;font-weight:800;color:var(--white);transition:all .3s}
+        .ex-logo-card:hover .ex-logo-icon{background:rgba(249,115,22,.1);border-color:var(--orange-400);box-shadow:var(--shadow-glow-orange)}
+        .ex-logo-name{font-size:14px;font-weight:700;margin-bottom:2px}
+        .ex-logo-full{font-size:11px;color:var(--gray-500);line-height:1.3}
+
+        /* ========== INVESTOR CHARTER ========== */
+        .charter-box{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:38px;position:relative;overflow:hidden}
+        .charter-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange-500),var(--blue-light),var(--orange-500))}
+        .charter-content{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+        .charter-text h3{font-size:24px;font-weight:800;margin-bottom:16px}
+        .charter-text p{font-size:15px;color:var(--gray-400);line-height:1.8;margin-bottom:20px}
+        .charter-points{display:flex;flex-direction:column;gap:12px}
+        .charter-point{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gray-300)}
+        .charter-point i{color:var(--orange-400);font-size:12px;width:20px;text-align:center}
+
+        /* ========== DUNS ========== */
+        .duns-badge{display:flex;align-items:center;justify-content:center;gap:32px;padding:32px 48px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);max-width:600px;margin:0 auto}
+        .duns-icon{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(37,99,235,.05));border:2px solid rgba(37,99,235,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .duns-icon i{font-size:28px;color:var(--blue-glow)}
+        .duns-info h4{font-size:18px;font-weight:700;margin-bottom:4px}
+        .duns-info p{font-size:13px;color:var(--gray-400);line-height:1.5}
+        .duns-info .duns-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:rgba(37,99,235,.1);border-radius:var(--radius-full);font-size:11px;font-weight:600;color:var(--blue-glow);margin-top:8px;text-transform:uppercase;letter-spacing:.5px}
+
+        /* ========== OFFICE ========== */
+        .office-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+        .office-map{width:100%;height:360px;border-radius:var(--radius-xl);border:1px solid var(--glass-border);overflow:hidden;position:relative;background:var(--glass)}
+        .office-map iframe{width:100%;height:100%;border:0;filter:grayscale(.8) invert(.92) contrast(1.1);opacity:.7}
+        .office-details h3{font-size:24px;font-weight:800;margin-bottom:20px}
+        .office-info-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+        .office-icon{width:44px;height:44px;min-width:44px;border-radius:var(--radius-md);background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;color:var(--orange-400);font-size:16px}
+        .office-info-row .oi-label{font-size:12px;color:var(--gray-500);margin-bottom:2px}
+        .office-info-row .oi-value{font-size:15px;color:var(--gray-200);font-weight:500}
+
+        /* ========== CAREERS ========== */
+        .careers-box{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+        .careers-perks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+        .perk-item{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-lg);font-size:14px;color:var(--gray-300);transition:all .3s}
+        .perk-item:hover{border-color:var(--glass-border-hover);transform:translateY(-2px)}
+        .perk-item i{color:var(--orange-400);font-size:16px;width:20px;text-align:center}
+        .careers-visual{display:flex;flex-direction:column;gap:16px;align-items:center}
+        .careers-stat-card{width:100%;padding:24px 28px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);display:flex;align-items:center;gap:16px;transition:all .3s}
+        .careers-stat-card:hover{border-color:var(--glass-border-hover);transform:translateX(4px)}
+        .cs-icon{width:48px;height:48px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:20px}
+        .cs-val{font-size:22px;font-weight:800}
+        .cs-lbl{font-size:12px;color:var(--gray-400)}
+
+        /* ========== RESPONSIVE ========== */
+        @media(max-width:1024px){
+            .story-grid,.office-grid,.careers-box,.charter-content,.compliance-grid{grid-template-columns:1fr}
+            .leadership-grid{grid-template-columns:repeat(2,1fr)}
+            .exchange-logos-grid{grid-template-columns:repeat(3,1fr)}
+            .timeline::before{left:20px}
+            .tl-item,.tl-item:nth-child(odd){flex-direction:row}
+            .tl-dot{left:20px}
+            .tl-content,.tl-item:nth-child(odd) .tl-content,.tl-item:nth-child(even) .tl-content{width:auto;margin-left:52px;margin-right:0}
+        }
+        @media(max-width:768px){
+            .about-hero{padding:96px 16px 32px;min-height:auto}
+            .about-hero-stats{gap:24px}
+            .leadership-grid{grid-template-columns:1fr}
+            .exchange-logos-grid{grid-template-columns:repeat(2,1fr)}
+            .story-visual{min-height:280px}
+            .story-emblem{width:180px;height:180px}
+            .story-float{display:none}
+            .charter-box{padding:28px}
+            .careers-perks{grid-template-columns:1fr}
+            .story-highlights{grid-template-columns:1fr}
+            .duns-badge{flex-direction:column;text-align:center;padding:28px}
+        }
+    </style>
+    <script>
+    // Prevent flash of wrong theme
+    (function(){
+        var t = localStorage.getItem('cs-theme');
+        if(!t) t = window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+    })();
+    </script>
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="ticker-bar">
+<!-- TradingView Widget BEGIN -->
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{
+  "symbols": [
+    {"description":"RELIANCE","proName":"BSE:RELIANCE"},
+    {"description":"TCS","proName":"BSE:TCS"},
+    {"description":"HDFC BANK","proName":"BSE:HDFCBANK"},
+    {"description":"INFOSYS","proName":"BSE:INFY"},
+    {"description":"ICICI BANK","proName":"BSE:ICICIBANK"},
+    {"description":"BHARTI AIRTEL","proName":"BSE:BHARTIARTL"},
+    {"description":"ITC","proName":"BSE:ITC"},
+    {"description":"SBI","proName":"BSE:SBIN"},
+    {"description":"L&T","proName":"BSE:LT"},
+    {"description":"BAJAJ FINANCE","proName":"BSE:BAJFINANCE"},
+    {"description":"MARUTI","proName":"BSE:MARUTI"},
+    {"description":"ASIAN PAINTS","proName":"BSE:ASIANPAINT"},
+    {"description":"HUL","proName":"BSE:HINDUNILVR"},
+    {"description":"KOTAK BANK","proName":"BSE:KOTAKBANK"},
+    {"description":"WIPRO","proName":"BSE:WIPRO"},
+    {"description":"TATA MOTORS","proName":"BSE:TATAMOTORS"}
+  ],
+  "showSymbolLogo": true,
+  "isTransparent": true,
+  "displayMode": "adaptive",
+  "colorTheme": "dark",
+  "locale": "in"
+}
+</script>
+</div>
+<!-- TradingView Widget END -->
+</div>
+    <div class="nav-inner">
+        <a href="../index.html" class="nav-logo"><div class="logo-mark">CS</div><div class="logo-name">Composite<em>.</em></div></a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="products.html">Products</a>
+            <a href="platforms.html">Platforms</a>
+            <a href="insights.html">Insights</a>
+            <a href="other-services.html">Services</a>
+            <a href="support.html">Contact Us</a>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" aria-label="Toggle theme"><div class="toggle-thumb"><i class="fas fa-moon"></i></div></button>
+            <button class="nav-login">Client Login</button>
+            <a href="open-account.html" class="nav-cta">Open Account</a>
+        </div>
+        <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+    <button class="close-btn" id="mobileClose"><i class="fas fa-times"></i></button>
+    <a href="../index.html">Home</a><a href="about.html">About</a><a href="products.html">Products</a>
+    <a href="platforms.html">Platforms</a><a href="insights.html">Insights</a><a href="other-services.html">Services</a><a href="support.html">Contact Us</a>
+    <a href="open-account.html" class="btn btn-primary btn-lg" style="margin-top:16px">Open Account</a>
+</div>
+
+<!-- HERO -->
+<section class="about-hero">
+    <div class="about-hero-bg"><div class="about-hero-grid"></div></div>
+    <div class="about-hero-content">
+        <div class="about-hero-badge"><i class="fas fa-landmark"></i> Established 1995 &mdash; Delhi, India</div>
+        <h1>Three Decades of<br><span class="gradient-text">Market Leadership</span></h1>
+        <p class="about-hero-sub">From a dedicated team of professionals in the heart of Connaught Place to a trusted name serving thousands of investors across India &mdash; our story is one of conviction, competence, and client commitment.</p>
+        <div class="about-hero-stats">
+            <div class="ah-stat"><div class="num" data-count="30">0</div><div class="lbl">Years of Trust</div></div>
+            <div class="ah-stat"><div class="num" data-count="7000" data-suffix="+">0</div><div class="lbl">Active Clients</div></div>
+            <div class="ah-stat"><div class="num" data-count="6">0</div><div class="lbl">Exchange Memberships</div></div>
+            <div class="ah-stat"><div class="num" data-count="1995" data-raw="true">0</div><div class="lbl">Established Since</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPANY STORY -->
+<section class="section bg-grad-1">
+    <div class="container">
+        <div class="story-grid">
+            <div class="story-visual reveal">
+                <div class="story-emblem">
+                    <div class="emblem-inner">
+                        <div class="year">1995</div>
+                        <div class="est">Established</div>
+                    </div>
+                </div>
+                <div class="story-float sf1"><i class="fas fa-check-circle"></i> &nbsp;SEBI Registered</div>
+                <div class="story-float sf2"><i class="fas fa-shield-alt"></i> &nbsp;NSE &amp; BSE Member</div>
+                <div class="story-float sf3"><i class="fas fa-users"></i> &nbsp;7,000+ Clients</div>
+            </div>
+            <div class="story-text reveal">
+                <div class="section-tag"><i class="fas fa-book-open"></i> Our Story</div>
+                <h3>Where Heritage Meets Innovation</h3>
+                <p>Composite Securities Limited was founded in 1995 by a group of seasoned financial professionals with a shared vision: to build a brokerage house rooted in trust, transparency, and technical excellence. Headquartered in New Delhi, the firm began its journey in an era when stock markets were transitioning from ring trading to screen-based systems.</p>
+                <p>Over three decades, we have grown from a boutique stock broking firm to a full-service financial intermediary serving over 7,000 retail and HNI clients. Our memberships with NSE, BSE, and NSDL reflect the depth of our market access, while our embrace of digital platforms ensures that clients benefit from both institutional-grade technology and personalized advisory.</p>
+                <div class="story-highlights">
+                    <div class="sh-item"><div class="sh-dot"></div> Stock Broking &amp; Advisory</div>
+                    <div class="sh-item"><div class="sh-dot"></div> Depository Services (NSDL)</div>
+                    <div class="sh-item"><div class="sh-dot"></div> Mutual Funds &amp; IPOs</div>
+                    <div class="sh-item"><div class="sh-dot"></div> Commodities &amp; Currency</div>
+                    <div class="sh-item"><div class="sh-dot"></div> Delhi NCR Headquartered</div>
+                    <div class="sh-item"><div class="sh-dot"></div> Pan-India Client Base</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPANY JOURNEY TIMELINE -->
+<section class="section bg-navy-800">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-route"></i> Our Journey</div>
+            <h2 class="section-title">Milestones That<br>Define Us</h2>
+            <p class="section-subtitle">Three decades of building trust, expanding capabilities, and embracing the future of capital markets.</p>
+        </div>
+        <div class="timeline">
+            <div class="tl-item reveal">
+                <div class="tl-content">
+                    <div class="tl-year">1995</div>
+                    <div class="tl-title">Company Founded</div>
+                    <div class="tl-desc">Composite Securities Limited was incorporated in New Delhi by a group of finance professionals with deep expertise in Indian capital markets. The firm was established to provide ethical, research-driven stock broking services.</div>
+                </div>
+                <div class="tl-dot"></div>
+            </div>
+            <div class="tl-item reveal">
+                <div class="tl-content">
+                    <div class="tl-year">2000</div>
+                    <div class="tl-title">Exchange Memberships</div>
+                    <div class="tl-desc">Secured trading memberships with the National Stock Exchange (NSE) and Bombay Stock Exchange (BSE), expanding our execution capabilities to serve institutional and retail clients across equity and derivative segments.</div>
+                </div>
+                <div class="tl-dot"></div>
+            </div>
+            <div class="tl-item reveal">
+                <div class="tl-content">
+                    <div class="tl-year">2008</div>
+                    <div class="tl-title">NSDL Depository Participant</div>
+                    <div class="tl-desc">Became an authorized Depository Participant with NSDL, enabling us to offer seamless demat account services, corporate action processing, and electronic custody of securities to our growing client base.</div>
+                </div>
+                <div class="tl-dot"></div>
+            </div>
+            <div class="tl-item reveal">
+                <div class="tl-content">
+                    <div class="tl-year">2015</div>
+                    <div class="tl-title">Digital Transformation</div>
+                    <div class="tl-desc">Launched online trading and mobile platforms, bringing the power of real-time market access, portfolio analytics, and digital account opening to clients. Embraced technology to augment our personal-touch advisory model.</div>
+                </div>
+                <div class="tl-dot"></div>
+            </div>
+            <div class="tl-item reveal">
+                <div class="tl-content">
+                    <div class="tl-year">2024</div>
+                    <div class="tl-title">Next-Gen Platform</div>
+                    <div class="tl-desc">Deployed our next-generation trading platform with advanced charting, AI-powered alerts, one-tap order placement, and UPI-integrated fund transfers &mdash; redefining the client experience for the digital-first generation.</div>
+                </div>
+                <div class="tl-dot"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LEADERSHIP / BOARD OF DIRECTORS -->
+<section class="section bg-grad-2">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-user-tie"></i> Leadership</div>
+            <h2 class="section-title">Board of Directors</h2>
+            <p class="section-subtitle">Guided by decades of collective experience in capital markets, compliance, and corporate governance.</p>
+        </div>
+        <div class="leadership-grid">
+            <div class="card leader-card reveal">
+                <div class="leader-avatar"><i class="fas fa-user"></i></div>
+                <div class="leader-name">Shri Sanjeev Dhupar</div>
+                <div class="leader-role">Founder Director</div>
+                <div class="leader-qual">B.Com, FCA &amp; ACS</div>
+                <div class="leader-exp"><i class="fas fa-briefcase"></i> 30+ Years Experience</div>
+            </div>
+            <div class="card leader-card reveal reveal-delay-1">
+                <div class="leader-avatar"><i class="fas fa-user"></i></div>
+                <div class="leader-name">Shri Shrawan K. Aggarwal</div>
+                <div class="leader-role">Founder Director</div>
+                <div class="leader-qual">B.Com (Hons.)</div>
+                <div class="leader-exp"><i class="fas fa-briefcase"></i> 25+ Years Experience</div>
+            </div>
+            <div class="card leader-card reveal reveal-delay-2">
+                <div class="leader-avatar"><i class="fas fa-user"></i></div>
+                <div class="leader-name">Shri Rajeev Dhupar</div>
+                <div class="leader-role">Founder Director</div>
+                <div class="leader-qual">B.A.</div>
+                <div class="leader-exp"><i class="fas fa-briefcase"></i> 30+ Years Experience</div>
+            </div>
+            <div class="card leader-card reveal reveal-delay-3">
+                <div class="leader-avatar"><i class="fas fa-user"></i></div>
+                <div class="leader-name">Shri Nitin Jain</div>
+                <div class="leader-role">Director</div>
+                <div class="leader-qual">B.Com (Hons.), PGDSM</div>
+                <div class="leader-exp"><i class="fas fa-briefcase"></i> 32+ Years Experience</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPLIANCE & REGISTRATIONS -->
+<section class="section bg-navy-800">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-shield-alt"></i> Compliance</div>
+            <h2 class="section-title">Regulatory Framework<br>&amp; Registrations</h2>
+            <p class="section-subtitle">Fully regulated and compliant with all SEBI, Exchange, and Depository requirements.</p>
+        </div>
+        <div class="compliance-grid">
+            <div class="card compliance-card reveal">
+                <h3><i class="fas fa-id-card"></i> Registration Numbers</h3>
+                <div class="reg-table">
+                    <div class="reg-row">
+                        <span class="reg-label">SEBI Registration</span>
+                        <span class="reg-value">INZ000278838</span>
+                    </div>
+                    <div class="reg-row">
+                        <span class="reg-label">Exchange Membership</span>
+                        <span class="reg-value">NSE &amp; BSE Member</span>
+                    </div>
+                    <div class="reg-row">
+                        <span class="reg-label">NSDL DP ID</span>
+                        <span class="reg-value">IN302113</span>
+                    </div>
+                    <div class="reg-row">
+                        <span class="reg-label">CIN</span>
+                        <span class="reg-value">U67120DL1995PLC070883</span>
+                    </div>
+                    <div class="reg-row">
+                        <span class="reg-label">Entity Type</span>
+                        <span class="reg-value">Stock Broker &amp; DP</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card compliance-card reveal reveal-delay-1">
+                <h3><i class="fas fa-check-double"></i> Compliance Commitments</h3>
+                <div class="compliance-list">
+                    <div class="compliance-item"><div class="ci-icon"><i class="fas fa-check"></i></div> Full compliance with SEBI (Stock Brokers &amp; Sub-Brokers) Regulations</div>
+                    <div class="compliance-item"><div class="ci-icon"><i class="fas fa-check"></i></div> KYC and AML/CFT norms strictly enforced for all accounts</div>
+                    <div class="compliance-item"><div class="ci-icon"><i class="fas fa-check"></i></div> Client funds held in designated bank accounts, segregated from own funds</div>
+                    <div class="compliance-item"><div class="ci-icon"><i class="fas fa-check"></i></div> Regular internal and statutory audits as mandated by exchanges</div>
+                    <div class="compliance-item"><div class="ci-icon"><i class="fas fa-check"></i></div> Investor Grievance Redressal Mechanism &mdash; SCORES portal integrated</div>
+                    <div class="compliance-item"><div class="ci-icon"><i class="fas fa-check"></i></div> Cyber security framework aligned with SEBI circulars</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXCHANGE LOGO BADGES -->
+<section class="section-sm bg-grad-1">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-university"></i> Our Affiliations</div>
+            <h2 class="section-title">Exchange &amp; Regulatory<br>Memberships</h2>
+        </div>
+        <div class="exchange-logos-grid reveal">
+            <div class="ex-logo-card">
+                <div class="ex-logo-icon" style="color:var(--blue-glow)">NSE</div>
+                <div class="ex-logo-name">NSE</div>
+                <div class="ex-logo-full">National Stock Exchange of India</div>
+            </div>
+            <div class="ex-logo-card">
+                <div class="ex-logo-icon" style="color:var(--orange-300)">BSE</div>
+                <div class="ex-logo-name">BSE</div>
+                <div class="ex-logo-full">Bombay Stock Exchange</div>
+            </div>
+            <div class="ex-logo-card">
+                <div class="ex-logo-icon" style="color:var(--green-400)"><i class="fas fa-balance-scale" style="font-size:24px"></i></div>
+                <div class="ex-logo-name">SEBI</div>
+                <div class="ex-logo-full">Securities &amp; Exchange Board of India</div>
+            </div>
+            <div class="ex-logo-card">
+                <div class="ex-logo-icon" style="color:#a78bfa">NSDL</div>
+                <div class="ex-logo-name">NSDL</div>
+                <div class="ex-logo-full">National Securities Depository Limited</div>
+            </div>
+            <div class="ex-logo-card">
+                <div class="ex-logo-icon" style="color:var(--gold)">MCX</div>
+                <div class="ex-logo-name">MCX</div>
+                <div class="ex-logo-full">Multi Commodity Exchange</div>
+            </div>
+            <div class="ex-logo-card">
+                <div class="ex-logo-icon" style="color:#22d3ee"><i class="fas fa-landmark" style="font-size:24px"></i></div>
+                <div class="ex-logo-name">RBI</div>
+                <div class="ex-logo-full">Reserve Bank of India</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INVESTOR CHARTER -->
+<section class="section bg-navy-800">
+    <div class="container">
+        <div class="charter-box reveal">
+            <div class="charter-content">
+                <div class="charter-text">
+                    <div class="section-tag"><i class="fas fa-scroll"></i> Investor Charter</div>
+                    <h3>Rights &amp; Responsibilities<br>of Investors</h3>
+                    <p>As a SEBI-registered stock broker and NSDL depository participant, Composite Securities Limited is committed to upholding the highest standards of investor protection as outlined in the SEBI Investor Charter.</p>
+                    <a href="support.html" class="btn btn-outline">View Full Investor Charter <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="charter-points">
+                    <div class="charter-point"><i class="fas fa-gavel"></i> Right to receive fair and transparent services</div>
+                    <div class="charter-point"><i class="fas fa-file-contract"></i> Right to receive contract notes and statements on time</div>
+                    <div class="charter-point"><i class="fas fa-hand-holding-usd"></i> Right to receive funds and securities on settlement</div>
+                    <div class="charter-point"><i class="fas fa-exclamation-triangle"></i> Right to lodge complaints via SCORES portal</div>
+                    <div class="charter-point"><i class="fas fa-user-shield"></i> Right to protection of personal and financial data</div>
+                    <div class="charter-point"><i class="fas fa-clipboard-check"></i> Responsibility to complete KYC and verify trade confirmations</div>
+                    <div class="charter-point"><i class="fas fa-file-alt"></i> Responsibility to read all risk disclosure documents</div>
+                    <div class="charter-point"><i class="fas fa-phone-volume"></i> Access to dedicated grievance redressal mechanism</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- D-U-N-S REGISTERED -->
+<section class="section-sm bg-grad-2">
+    <div class="container">
+        <div class="reveal" style="text-align:center">
+            <div class="duns-badge">
+                <div class="duns-icon"><i class="fas fa-certificate"></i></div>
+                <div class="duns-info">
+                    <h4>D-U-N-S Registered</h4>
+                    <p>Composite Securities Limited is a D-U-N-S registered business, verified by Dun &amp; Bradstreet for credibility, financial stability, and corporate governance standards.</p>
+                    <div class="duns-tag"><i class="fas fa-check-circle"></i> Verified Business Entity</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CAREERS -->
+<section class="section bg-navy-800">
+    <div class="container">
+        <div class="careers-box">
+            <div class="reveal">
+                <div class="section-tag"><i class="fas fa-briefcase"></i> Careers</div>
+                <h2 class="section-title" style="text-align:left">Build Your Career<br>in <span class="gradient-text">Capital Markets</span></h2>
+                <p class="section-subtitle" style="text-align:left;margin:0 0 8px">Join a team that combines three decades of market expertise with modern technology. We are always looking for driven individuals who share our passion for financial markets.</p>
+                <div class="careers-perks">
+                    <div class="perk-item"><i class="fas fa-chart-line"></i> Market Exposure</div>
+                    <div class="perk-item"><i class="fas fa-graduation-cap"></i> Learning Culture</div>
+                    <div class="perk-item"><i class="fas fa-users"></i> Collaborative Team</div>
+                    <div class="perk-item"><i class="fas fa-trophy"></i> Performance Rewards</div>
+                    <div class="perk-item"><i class="fas fa-laptop-code"></i> Modern Tech Stack</div>
+                    <div class="perk-item"><i class="fas fa-heart"></i> Work-Life Balance</div>
+                </div>
+                <a href="mailto:careers@composite.co.in" class="btn btn-primary btn-lg" style="margin-top:32px">Explore Opportunities <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="careers-visual reveal">
+                <div class="careers-stat-card">
+                    <div class="cs-icon icon-orange"><i class="fas fa-calendar-alt"></i></div>
+                    <div><div class="cs-val">30+</div><div class="cs-lbl">Years in the Industry</div></div>
+                </div>
+                <div class="careers-stat-card">
+                    <div class="cs-icon icon-blue"><i class="fas fa-user-friends"></i></div>
+                    <div><div class="cs-val">Growing</div><div class="cs-lbl">Team Across Functions</div></div>
+                </div>
+                <div class="careers-stat-card">
+                    <div class="cs-icon icon-green"><i class="fas fa-map-marked-alt"></i></div>
+                    <div><div class="cs-val">Delhi NCR</div><div class="cs-lbl">Headquartered in CP, New Delhi</div></div>
+                </div>
+                <div class="careers-stat-card">
+                    <div class="cs-icon icon-purple"><i class="fas fa-rocket"></i></div>
+                    <div><div class="cs-val">Innovation</div><div class="cs-lbl">Modern Platforms &amp; Tools</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section bg-navy-900" style="padding:100px 0;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(249,115,22,.08),transparent 60%)"></div>
+    <div class="container">
+        <div style="max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1" class="reveal">
+            <h2 style="font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-1px;margin-bottom:16px">Ready to Start<br>Investing with <span class="gradient-text">Composite?</span></h2>
+            <p style="font-size:17px;color:var(--gray-400);margin-bottom:40px;line-height:1.7">Open a free demat and trading account in minutes. Experience three decades of trust, powered by modern technology.</p>
+            <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap">
+                <a href="open-account.html" class="btn btn-primary btn-lg">Open Free Account <i class="fas fa-arrow-right"></i></a>
+                <a href="support.html" class="btn btn-secondary btn-lg"><i class="fas fa-phone-volume"></i> Talk to an Expert</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="margin-bottom:4px"><div class="logo-mark">CS</div><div class="logo-name">Composite Securities</div></div>
+                <p>India's trusted stock broking firm since 1995. Equity, derivatives, mutual funds, and depository services with cutting-edge technology.</p>
+                <div class="footer-contact-line"><i class="fas fa-map-marker-alt"></i> 307, Kanchenjunga Building, 18 Barakhamba Road, CP, New Delhi - 110001</div>
+                <div class="footer-contact-line"><i class="fas fa-phone-volume"></i> 011-43739600</div>
+                <div class="footer-contact-line"><i class="fas fa-envelope"></i> support@composite.co.in</div>
+                <div class="footer-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+            </div>
+            <div class="footer-col"><h4>Products</h4><a href="products.html">Equity Trading</a><a href="products.html">Futures & Options</a><a href="products.html">Mutual Funds</a><a href="products.html">Commodities</a><a href="products.html">Currency</a><a href="products.html">IPO</a><a href="products.html">Depository</a></div>
+            <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="about.html">Leadership</a><a href="about.html">Compliance</a><a href="support.html">Contact Us</a><a href="#">Partner With Us</a><a href="#">Careers</a></div>
+            <div class="footer-col"><h4>Resources</h4><a href="insights.html">Research Reports</a><a href="insights.html">Market News</a><a href="insights.html">Learning Center</a><a href="products.html">Calculators</a><a href="#">Stock Researcher</a><a href="support.html">Downloads</a></div>
+            <div class="footer-col"><h4>Support</h4><a href="support.html">Help Center</a><a href="open-account.html">Account Opening</a><a href="support.html">KYC Status</a><a href="support.html">ReKYC</a><a href="support.html">Investor Charter</a><a href="support.html">Grievance Portal</a></div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-disclaimer"><strong>Disclaimer:</strong> Investments in securities market are subject to market risks. Read all related documents carefully before investing. Composite Securities Limited | SEBI Reg: INZ000278838 | NSE/BSE Member | NSDL DP ID: IN302113 | CIN: U67120DL1995PLC070883. Registered Office: 307, Kanchenjunga Building, 18 Barakhamba Road, Connaught Place, New Delhi - 110001.</div>
+            <div class="footer-bottom-row">
+                <span>&copy; 2024 Composite Securities Limited. All rights reserved.</span>
+                <div class="footer-bottom-links"><a href="support.html">Privacy Policy</a><a href="support.html">Terms & Conditions</a><a href="support.html">Disclaimer</a><a href="support.html">Investor Complaints</a></div>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

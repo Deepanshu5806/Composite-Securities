@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services — Composite Securities</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+        /* ==================== HERO ==================== */
+        .services-hero{min-height:auto;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 40px 36px;text-align:center}
+        .services-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(37,99,235,.12) 0%,transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(249,115,22,.08) 0%,transparent 40%)}
+        .services-hero .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px}
+        .services-hero-content{position:relative;z-index:2;max-width:var(--max-w);margin:0 auto;width:100%}
+        .services-hero h1{font-size:clamp(36px,5vw,60px);font-weight:800;line-height:1.1;letter-spacing:-2px;margin-bottom:16px;animation:fadeUp .8s ease}
+        .services-hero .hero-sub{font-size:18px;color:var(--gray-400);max-width:600px;margin:0 auto;line-height:1.7;animation:fadeUp .8s ease .2s both}
+
+        /* ==================== DOWNLOAD CENTER ==================== */
+        .download-center{max-width:720px;margin:0 auto}
+        .download-card-main{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:40px;backdrop-filter:blur(12px);transition:border-color .3s}
+        .download-card-main:hover{border-color:var(--glass-border-hover)}
+        .download-card-main .dc-header{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+        .download-card-main .dc-icon{width:56px;height:56px;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--orange-400),var(--orange-500));display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 8px 24px rgba(249,115,22,.25);flex-shrink:0}
+        .download-card-main .dc-header-text h3{font-size:22px;font-weight:700;color:var(--text-primary);margin-bottom:2px}
+        .download-card-main .dc-header-text p{font-size:14px;color:var(--gray-500)}
+
+        .form-group{margin-bottom:24px}
+        .form-group label{display:block;font-size:13px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+        .form-group select{width:100%;padding:14px 18px;border-radius:var(--radius-lg);border:1px solid var(--glass-border);background:var(--surface-1);color:var(--text-primary);font-size:15px;font-family:inherit;font-weight:500;outline:none;cursor:pointer;transition:border-color .3s,box-shadow .3s;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239ca3af' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+        .form-group select:focus{border-color:var(--orange-400);box-shadow:0 0 0 3px rgba(249,115,22,.1)}
+        .form-group select option{background:var(--surface-1);color:var(--text-primary)}
+        .form-group select:disabled{opacity:.5;cursor:not-allowed}
+
+        .download-btn{width:100%;padding:16px 24px;border-radius:var(--radius-lg);border:none;background:linear-gradient(135deg,var(--orange-400),var(--orange-500));color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .3s;box-shadow:0 4px 16px rgba(249,115,22,.25)}
+        .download-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 28px rgba(249,115,22,.35)}
+        .download-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+        .download-btn i{font-size:18px}
+
+        .download-status{margin-top:16px;padding:12px 16px;border-radius:var(--radius-md);font-size:13px;display:none;align-items:center;gap:8px}
+        .download-status.show{display:flex}
+        .download-status.info{background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.2);color:var(--blue-accent)}
+        .download-status.success{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:#10b981}
+
+        /* ==================== STATS ==================== */
+        .dl-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+        .dl-stat-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:24px;text-align:center}
+        .dl-stat-card .stat-num{font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--orange-400),var(--blue-accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .dl-stat-card .stat-lbl{font-size:13px;color:var(--gray-500);margin-top:4px}
+
+        /* ==================== RISK DISCLOSURE ==================== */
+        .risk-banner{padding:28px;border-radius:var(--radius-xl);background:linear-gradient(135deg,rgba(239,68,68,.08),rgba(249,115,22,.06));border:1px solid rgba(239,68,68,.15);position:relative;overflow:hidden}
+        .risk-banner::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(239,68,68,.12),transparent 70%);border-radius:50%}
+        .risk-banner .risk-header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+        .risk-banner .risk-icon{width:52px;height:52px;min-width:52px;border-radius:var(--radius-lg);background:rgba(239,68,68,.15);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--red-400)}
+        .risk-banner h3{font-size:20px;font-weight:700}
+        .risk-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px}
+        .risk-stat{padding:24px;background:rgba(0,0,0,.2);border-radius:var(--radius-lg);border:1px solid rgba(239,68,68,.1);text-align:center}
+        .risk-stat .rs-num{font-size:36px;font-weight:800;color:var(--red-400);margin-bottom:4px}
+        .risk-stat .rs-lbl{font-size:13px;color:var(--gray-400);line-height:1.5}
+        .risk-text{font-size:13px;color:var(--gray-400);line-height:1.8;position:relative;z-index:1}
+
+        /* ==================== QUICK SERVICES ==================== */
+        .services-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+        .service-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:32px 20px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:14px;transition:all .3s ease;cursor:pointer}
+        .service-card:hover{border-color:var(--orange-400);transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+        .service-card .sc-icon{width:64px;height:64px;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;flex-shrink:0}
+        .service-card .sc-icon.icon-orange{background:linear-gradient(135deg,var(--orange-400),var(--orange-500));box-shadow:0 6px 20px rgba(249,115,22,.3)}
+        .service-card .sc-icon.icon-blue{background:linear-gradient(135deg,var(--blue-accent),var(--blue-light));box-shadow:0 6px 20px rgba(37,99,235,.3)}
+        .service-card .sc-icon.icon-green{background:linear-gradient(135deg,#10b981,#34d399);box-shadow:0 6px 20px rgba(16,185,129,.3)}
+        .service-card .sc-icon.icon-purple{background:linear-gradient(135deg,#8b5cf6,#a78bfa);box-shadow:0 6px 20px rgba(139,92,246,.3)}
+        .service-card .sc-icon.icon-cyan{background:linear-gradient(135deg,#06b6d4,#22d3ee);box-shadow:0 6px 20px rgba(6,182,212,.3)}
+        .service-card h4{font-size:16px;font-weight:700;color:var(--text-primary)}
+        .service-card p{font-size:13px;color:var(--gray-500);line-height:1.5}
+        .service-card .sc-arrow{font-size:13px;color:var(--orange-400);font-weight:600;display:flex;align-items:center;gap:6px;transition:gap .3s}
+        .service-card:hover .sc-arrow{gap:10px}
+
+        @media(max-width:1024px){
+            .services-grid{grid-template-columns:repeat(3,1fr)}
+        }
+        @media(max-width:768px){
+            .services-hero{padding:100px 20px 36px}
+            .download-card-main{padding:24px}
+            .download-card-main .dc-header{flex-direction:column;text-align:center}
+            .dl-stats{grid-template-columns:1fr}
+            .services-grid{grid-template-columns:1fr 1fr}
+            .risk-stats{grid-template-columns:1fr}
+        }
+        @media(max-width:480px){
+            .services-grid{grid-template-columns:1fr}
+        }
+    </style>
+    <script>
+    (function(){
+        var t = localStorage.getItem('cs-theme');
+        if(!t) t = window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+    })();
+    </script>
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="ticker-bar">
+<!-- TradingView Widget BEGIN -->
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{
+  "symbols": [
+    {"description":"RELIANCE","proName":"BSE:RELIANCE"},
+    {"description":"TCS","proName":"BSE:TCS"},
+    {"description":"HDFC BANK","proName":"BSE:HDFCBANK"},
+    {"description":"INFOSYS","proName":"BSE:INFY"},
+    {"description":"ICICI BANK","proName":"BSE:ICICIBANK"},
+    {"description":"BHARTI AIRTEL","proName":"BSE:BHARTIARTL"},
+    {"description":"ITC","proName":"BSE:ITC"},
+    {"description":"SBI","proName":"BSE:SBIN"},
+    {"description":"L&T","proName":"BSE:LT"},
+    {"description":"BAJAJ FINANCE","proName":"BSE:BAJFINANCE"},
+    {"description":"MARUTI","proName":"BSE:MARUTI"},
+    {"description":"ASIAN PAINTS","proName":"BSE:ASIANPAINT"},
+    {"description":"HUL","proName":"BSE:HINDUNILVR"},
+    {"description":"KOTAK BANK","proName":"BSE:KOTAKBANK"},
+    {"description":"WIPRO","proName":"BSE:WIPRO"},
+    {"description":"TATA MOTORS","proName":"BSE:TATAMOTORS"}
+  ],
+  "showSymbolLogo": true,
+  "isTransparent": true,
+  "displayMode": "adaptive",
+  "colorTheme": "dark",
+  "locale": "in"
+}
+</script>
+</div>
+<!-- TradingView Widget END -->
+</div>
+    <div class="nav-inner">
+        <a href="../index.html" class="nav-logo"><div class="logo-mark">CS</div><div class="logo-name">Composite<em>.</em></div></a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="products.html">Products</a>
+            <a href="platforms.html">Platforms</a>
+            <a href="insights.html">Insights</a>
+            <a href="other-services.html" class="active">Services</a>
+            <a href="support.html">Contact Us</a>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" aria-label="Toggle theme"><div class="toggle-thumb"><i class="fas fa-moon"></i></div></button>
+            <button class="nav-login">Client Login</button>
+            <a href="open-account.html" class="nav-cta">Open Account</a>
+        </div>
+        <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+    <button class="close-btn" id="mobileClose"><i class="fas fa-times"></i></button>
+    <a href="../index.html">Home</a><a href="about.html">About</a><a href="products.html">Products</a>
+    <a href="platforms.html">Platforms</a><a href="insights.html">Insights</a><a href="other-services.html">Services</a><a href="support.html">Contact Us</a>
+    <a href="open-account.html" class="btn btn-primary btn-lg" style="margin-top:16px">Open Account</a>
+</div>
+
+<!-- HERO -->
+<section class="services-hero">
+    <div class="hero-grid"></div>
+    <div class="services-hero-content">
+        <div class="section-tag" style="animation:fadeUp .8s ease"><i class="fas fa-concierge-bell"></i> Services</div>
+        <h1>Services &amp; <span class="gradient-text">Resources</span></h1>
+        <p class="hero-sub">Access essential services, policy documents, account opening forms, and modification forms — all in one place.</p>
+    </div>
+</section>
+
+<!-- QUICK SERVICES -->
+<section class="section bg-grad-1">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-bolt"></i> Quick Services</div>
+            <h2 class="section-title">Access Our <span class="gradient-text">Services</span></h2>
+            <p class="section-subtitle">Quick access to essential services for our clients.</p>
+        </div>
+        <div class="services-grid">
+            <a href="https://ipo.meon.co.in/composite" target="_blank" class="service-card reveal">
+                <div class="sc-icon icon-orange"><i class="fas fa-rocket"></i></div>
+                <h4>Apply IPO</h4>
+                <p>Apply for latest IPOs through our seamless online platform</p>
+                <span class="sc-arrow">Apply Now <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="https://evoting.nsdl.com/" target="_blank" class="service-card reveal reveal-delay-1">
+                <div class="sc-icon icon-blue"><i class="fas fa-vote-yea"></i></div>
+                <h4>NSDL E-Voting</h4>
+                <p>Participate in corporate resolutions and e-voting online</p>
+                <span class="sc-arrow">Vote Now <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="https://rekyc.meon.co.in//v1/company/compositesec/modification/login" target="_blank" class="service-card reveal reveal-delay-2">
+                <div class="sc-icon icon-green"><i class="fas fa-redo-alt"></i></div>
+                <h4>Re-KYC</h4>
+                <p>Update your KYC details as per latest SEBI norms</p>
+                <span class="sc-arrow">Update KYC <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="#" class="service-card reveal reveal-delay-3" id="kycStatusCard">
+                <div class="sc-icon icon-purple"><i class="fas fa-user-check"></i></div>
+                <h4>KYC Status</h4>
+                <p>Check your current KYC registration status online</p>
+                <span class="sc-arrow">Coming Soon <i class="fas fa-clock"></i></span>
+            </a>
+            <a href="https://live.meon.co.in/composite/individual" target="_blank" class="service-card reveal reveal-delay-4">
+                <div class="sc-icon icon-cyan"><i class="fas fa-user-plus"></i></div>
+                <h4>Account Opening</h4>
+                <p>Open your trading and demat account online in minutes</p>
+                <span class="sc-arrow">Open Account <i class="fas fa-arrow-right"></i></span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- DOWNLOAD CENTER -->
+<section class="section-sm bg-navy-900">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-file-download"></i> Downloads</div>
+            <h2 class="section-title">Downloads &amp; Resources</h2>
+        </div>
+        <div class="download-center">
+            <div class="download-card-main reveal" style="padding:28px">
+                <div class="form-group" style="margin-bottom:16px">
+                    <label><i class="fas fa-folder"></i> Category</label>
+                    <select id="categorySelect">
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="policy">Policy &amp; Procedures</option>
+                        <option value="forms">Account Opening Forms</option>
+                        <option value="modification">Modification Forms</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom:16px">
+                    <label><i class="fas fa-file-alt"></i> Document Type</label>
+                    <select id="documentSelect" disabled>
+                        <option value="" disabled selected>Select category first</option>
+                    </select>
+                </div>
+                <button class="download-btn" id="downloadBtn" disabled style="padding:14px 20px;font-size:15px">
+                    <i class="fas fa-download"></i> Download Document
+                </button>
+                <div class="download-status" id="downloadStatus"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RISK DISCLOSURES -->
+<section class="section bg-navy-800">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-exclamation-circle"></i> Risk Awareness</div>
+            <h2 class="section-title">F&O Risk Disclosures</h2>
+            <p class="section-subtitle">Important statistics about Futures & Options trading as mandated by SEBI.</p>
+        </div>
+        <div class="risk-banner reveal">
+            <div class="risk-header">
+                <div class="risk-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <h3>SEBI Mandated Risk Disclosure for F&O Segment</h3>
+            </div>
+            <div class="risk-stats">
+                <div class="risk-stat">
+                    <div class="rs-num">9 out of 10</div>
+                    <div class="rs-lbl">Individual traders in the equity F&O segment incurred net losses during FY 2021-22</div>
+                </div>
+                <div class="risk-stat">
+                    <div class="rs-num">~Rs.50,000</div>
+                    <div class="rs-lbl">Average net loss made per person among individual traders in equity F&O segment</div>
+                </div>
+            </div>
+            <p class="risk-text">
+                As per SEBI study, loss makers in F&O trading incurred average net losses of approximately Rs.50,000. Over and above the net trading losses, loss makers expended an additional 28% of net trading losses as transaction costs. Those making net trading profits incurred between 15% to 50% of such profits as transaction costs. Investors should trade in F&O only if they understand the nature of the products and the risks involved. Investment in securities market is subject to market risks. Read all related documents carefully before investing.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="margin-bottom:4px"><div class="logo-mark">CS</div><div class="logo-name">Composite Securities</div></div>
+                <p>India's trusted stock broking firm since 1995. Equity, derivatives, mutual funds, and depository services with cutting-edge technology.</p>
+                <div class="footer-contact-line"><i class="fas fa-map-marker-alt"></i> 307, Kanchenjunga Building, 18 Barakhamba Road, CP, New Delhi - 110001</div>
+                <div class="footer-contact-line"><i class="fas fa-phone-volume"></i> 011-43739600</div>
+                <div class="footer-contact-line"><i class="fas fa-envelope"></i> support@composite.co.in</div>
+                <div class="footer-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+            </div>
+            <div class="footer-col"><h4>Products</h4><a href="products.html">Equity Trading</a><a href="products.html">Futures & Options</a><a href="products.html">Mutual Funds</a><a href="products.html">Commodities</a><a href="products.html">Currency</a><a href="products.html">IPO</a><a href="products.html">Depository</a></div>
+            <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="about.html">Leadership</a><a href="about.html">Compliance</a><a href="support.html">Contact Us</a><a href="#">Partner With Us</a><a href="#">Careers</a></div>
+            <div class="footer-col"><h4>Resources</h4><a href="insights.html">Research Reports</a><a href="insights.html">Market News</a><a href="insights.html">Learning Center</a><a href="products.html">Calculators</a><a href="#">Stock Researcher</a><a href="other-services.html">Downloads</a></div>
+            <div class="footer-col"><h4>Support</h4><a href="support.html">Help Center</a><a href="open-account.html">Account Opening</a><a href="support.html">KYC Status</a><a href="support.html">ReKYC</a><a href="support.html">Investor Charter</a><a href="support.html">Grievance Portal</a></div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-disclaimer"><strong>Disclaimer:</strong> Investments in securities market are subject to market risks. Read all related documents carefully before investing. Composite Securities Limited | SEBI Reg: INZ000278838 | NSE/BSE Member | NSDL DP ID: IN302113 | CIN: U67120DL1995PLC070883. Registered Office: 307, Kanchenjunga Building, 18 Barakhamba Road, Connaught Place, New Delhi - 110001.</div>
+            <div class="footer-bottom-row">
+                <span>&copy; 2024 Composite Securities Limited. All rights reserved.</span>
+                <div class="footer-bottom-links"><a href="support.html">Privacy Policy</a><a href="support.html">Terms & Conditions</a><a href="support.html">Disclaimer</a><a href="support.html">Investor Complaints</a></div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+// ==================== DOCUMENT DOWNLOAD SYSTEM ====================
+const DOCUMENTS = {
+    policy: [
+        { name: "Anti Money Laundering Procedures", file: "Anti Money Laundering Procedures.pdf" },
+        { name: "Client Code Modification Policy", file: "Client Code Modification Policy.pdf" },
+        { name: "CSL Unauthentic News Circulation", file: "CSL Unauthentic News Circulation.pdf" },
+        { name: "Policy for Redressal Mechanism of Investor Grievance", file: "Policy for Redressal Mechanism of Investor Grievance.pdf" },
+        { name: "Policy on Conflict of Interest", file: "Policy on Conflict of Interest.pdf" },
+        { name: "Policy on Inactive Accounts", file: "Policy on Inactive Accounts.pdf" },
+        { name: "Policy on Insider Trading", file: "Policy on Insider Trading.pdf" },
+        { name: "Pre-Funded Instruments Policy", file: "Pre-Funded Instruments Policy.pdf" },
+        { name: "Risk Management & Surveillance Policy", file: "Risk Management & Surveillance Policy.pdf" },
+        { name: "Policy Framework for Voluntary Freezing", file: "Policy Framework for Voluntary Freezing.pdf" },
+        { name: "Policy SORM", file: "Policy SORM.pdf" }
+    ],
+    forms: [
+        { name: "Equity, Equity Derivative & Currency Derivative Account Opening Form", file: "Equity, Equity Derivative and Currency Derivative Account Opening Form.pdf" },
+        { name: "Depository Account Opening Form", file: "Depository Account Opening Form.pdf" },
+        { name: "FATCA & CRS Declaration - Individual", file: "FATCA & CRS Declaration - Individual.pdf" },
+        { name: "FATCA & CRS Declaration - Non Individual", file: "FATCA & CRS Declaration - Non Individual.pdf" },
+        { name: "CKYC Individual", file: "CKYC Individual.pdf" }
+    ],
+    modification: [
+        { name: "Declaration - Same Mobile Number or Email Address", file: "Format For Declaration - Same Mobile Number or Email Address.pdf" },
+        { name: "Individual DP KYC Form", file: "Format For Individual DP KYC.pdf" },
+        { name: "DP Closing Form (Annexure Q)", file: "Format For New DP Closing Form Annexure Q.pdf" },
+        { name: "Nomination Form (Annexure JA)", file: "Format For Nomination New Form Annexure JA 13-05-14.pdf" },
+        { name: "Non-Individual DP KYC Form", file: "Format For Non-Individual DP KYC.pdf" },
+        { name: "Off Market Annexure", file: "Format For Off Market Annexure.pdf" },
+        { name: "SMS Alert Form", file: "Format For SMS Alert.pdf" },
+        { name: "Updation of Account Particulars in DEMAT Account", file: "Format For Updation of Account Particulars In DEMAT Account.pdf" }
+    ]
+};
+
+const categorySelect = document.getElementById('categorySelect');
+const documentSelect = document.getElementById('documentSelect');
+const downloadBtn = document.getElementById('downloadBtn');
+const downloadStatus = document.getElementById('downloadStatus');
+
+categorySelect.addEventListener('change', function(){
+    const category = this.value;
+    const docs = DOCUMENTS[category];
+
+    // Reset document dropdown
+    documentSelect.innerHTML = '<option value="" disabled selected>Select a document</option>';
+    docs.forEach((doc, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = doc.name;
+        documentSelect.appendChild(opt);
+    });
+    documentSelect.disabled = false;
+    downloadBtn.disabled = true;
+    downloadStatus.classList.remove('show');
+});
+
+documentSelect.addEventListener('change', function(){
+    downloadBtn.disabled = false;
+    downloadStatus.className = 'download-status show info';
+    const category = categorySelect.value;
+    const doc = DOCUMENTS[category][this.value];
+    downloadStatus.innerHTML = '<i class="fas fa-info-circle"></i> Ready to download: ' + doc.name;
+});
+
+downloadBtn.addEventListener('click', function(){
+    if(downloadBtn.disabled) return;
+    const category = categorySelect.value;
+    const doc = DOCUMENTS[category][documentSelect.value];
+    const filePath = '../PDF downloads/' + encodeURIComponent(doc.file);
+
+    // Trigger download
+    const a = document.createElement('a');
+    a.href = filePath;
+    a.download = doc.file;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    // Show success
+    downloadStatus.className = 'download-status show success';
+    downloadStatus.innerHTML = '<i class="fas fa-check-circle"></i> Downloading: ' + doc.name;
+});
+</script>
+</body>
+</html>

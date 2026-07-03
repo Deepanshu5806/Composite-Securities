@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Products — Composite Securities Limited</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        /* ── Hero ── */
+        .products-hero{min-height:40vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 40px 40px}
+        .products-hero .hero-bg{position:absolute;inset:0;z-index:0}
+        .products-hero .hero-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(37,99,235,.15) 0%,transparent 50%),radial-gradient(ellipse at 75% 60%,rgba(249,115,22,.1) 0%,transparent 40%)}
+        .products-hero .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px}
+        .products-hero .hero-content{position:relative;z-index:2;max-width:var(--max-w);margin:0 auto;width:100%;text-align:center}
+        .products-hero h1{font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1.1;letter-spacing:-2px;margin-bottom:14px;animation:fadeUp .8s ease}
+        .products-hero .hero-sub{font-size:18px;color:var(--gray-400);max-width:640px;margin:0 auto 24px;line-height:1.7;animation:fadeUp .8s ease .2s both}
+        .products-hero .hero-ctas{display:flex;gap:16px;justify-content:center;animation:fadeUp .8s ease .4s both;flex-wrap:wrap}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+        /* ── Product Detail Cards ── */
+        .product-detail-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px}
+        .product-card{padding:28px;position:relative;overflow:hidden;transition:transform var(--transition-smooth),box-shadow var(--transition-smooth)}
+        .product-card:hover{transform:translateY(-6px)}
+        .product-card .card-icon{width:56px;height:56px;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px}
+        .product-card h3{font-size:20px;font-weight:700;margin-bottom:10px}
+        .product-card .product-desc{font-size:14px;color:var(--gray-400);line-height:1.7;margin-bottom:20px}
+        .product-features{list-style:none;padding:0;margin:0 0 18px}
+        .product-features li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--gray-300);padding:6px 0;line-height:1.5}
+        .product-features li i{color:var(--green-400);font-size:11px;margin-top:5px;min-width:14px}
+        .product-card .btn-sm{font-size:13px;padding:10px 20px}
+
+        /* ── Brokerage Plans ── */
+        .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+        .plan-card{padding:28px;text-align:center;position:relative;overflow:hidden;transition:transform var(--transition-smooth)}
+        .plan-card:hover{transform:translateY(-6px)}
+        .plan-card.featured{border:1px solid var(--orange-500);box-shadow:0 0 40px rgba(249,115,22,.12)}
+        .plan-badge{display:inline-block;background:linear-gradient(135deg,var(--orange-500),var(--orange-400));color:var(--white);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:5px 14px;border-radius:var(--radius-full);margin-bottom:20px}
+        .plan-name{font-size:22px;font-weight:700;margin-bottom:6px}
+        .plan-price{font-size:42px;font-weight:800;margin-bottom:4px;background:linear-gradient(135deg,var(--white),var(--gray-300));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .plan-price span{font-size:16px;font-weight:400;-webkit-text-fill-color:var(--gray-500)}
+        .plan-subtitle{font-size:13px;color:var(--gray-500);margin-bottom:24px}
+        .plan-features{list-style:none;padding:0;margin:0 0 20px;text-align:left}
+        .plan-features li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--gray-300);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+        .plan-features li:last-child{border-bottom:none}
+        .plan-features li i.fa-check{color:var(--green-400);font-size:12px;min-width:16px}
+        .plan-features li i.fa-times{color:var(--gray-600);font-size:12px;min-width:16px}
+
+        /* ── Calculators ── */
+        .calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+        .calc-card{padding:24px;text-align:center;transition:transform var(--transition-smooth)}
+        .calc-card:hover{transform:translateY(-6px)}
+        .calc-card .card-icon{margin:0 auto 18px}
+        .calc-card h3{font-size:17px;font-weight:700;margin-bottom:8px}
+        .calc-card p{font-size:13.5px;color:var(--gray-400);line-height:1.6;margin-bottom:18px}
+
+        /* ── CTA ── */
+        .cta-section{padding:48px 0;position:relative;overflow:hidden}
+        .cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(249,115,22,.08),transparent 60%)}
+        .cta-box{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+        .cta-box h2{font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-1px;margin-bottom:16px}
+        .cta-box p{font-size:17px;color:var(--gray-400);margin-bottom:28px;line-height:1.7}
+        .cta-btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+
+        /* ── Responsive ── */
+        @media(max-width:1024px){.plans-grid{grid-template-columns:1fr 1fr}.product-detail-grid{grid-template-columns:1fr 1fr}}
+        @media(max-width:768px){.products-hero{padding:90px 16px 32px}.plans-grid,.product-detail-grid{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr 1fr}.cta-section{padding:36px 0}.product-card,.plan-card{padding:22px}.calc-card{padding:20px}}
+        @media(max-width:480px){.calc-grid{grid-template-columns:1fr}}
+    </style>
+    <script>
+    // Prevent flash of wrong theme
+    (function(){
+        var t = localStorage.getItem('cs-theme');
+        if(!t) t = window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+    })();
+    </script>
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="ticker-bar">
+<!-- TradingView Widget BEGIN -->
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{
+  "symbols": [
+    {"description":"RELIANCE","proName":"BSE:RELIANCE"},
+    {"description":"TCS","proName":"BSE:TCS"},
+    {"description":"HDFC BANK","proName":"BSE:HDFCBANK"},
+    {"description":"INFOSYS","proName":"BSE:INFY"},
+    {"description":"ICICI BANK","proName":"BSE:ICICIBANK"},
+    {"description":"BHARTI AIRTEL","proName":"BSE:BHARTIARTL"},
+    {"description":"ITC","proName":"BSE:ITC"},
+    {"description":"SBI","proName":"BSE:SBIN"},
+    {"description":"L&T","proName":"BSE:LT"},
+    {"description":"BAJAJ FINANCE","proName":"BSE:BAJFINANCE"},
+    {"description":"MARUTI","proName":"BSE:MARUTI"},
+    {"description":"ASIAN PAINTS","proName":"BSE:ASIANPAINT"},
+    {"description":"HUL","proName":"BSE:HINDUNILVR"},
+    {"description":"KOTAK BANK","proName":"BSE:KOTAKBANK"},
+    {"description":"WIPRO","proName":"BSE:WIPRO"},
+    {"description":"TATA MOTORS","proName":"BSE:TATAMOTORS"}
+  ],
+  "showSymbolLogo": true,
+  "isTransparent": true,
+  "displayMode": "adaptive",
+  "colorTheme": "dark",
+  "locale": "in"
+}
+</script>
+</div>
+<!-- TradingView Widget END -->
+</div>
+    <div class="nav-inner">
+        <a href="../index.html" class="nav-logo"><div class="logo-mark">CS</div><div class="logo-name">Composite<em>.</em></div></a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="./about.html">About</a>
+            <a href="./products.html" class="active">Products</a>
+            <a href="./platforms.html">Platforms</a>
+            <a href="./insights.html">Insights</a>
+            <a href="./other-services.html">Services</a>
+            <a href="./support.html">Contact Us</a>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" aria-label="Toggle theme"><div class="toggle-thumb"><i class="fas fa-moon"></i></div></button>
+            <button class="nav-login">Client Login</button>
+            <a href="./open-account.html" class="nav-cta">Open Account</a>
+        </div>
+        <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+    <button class="close-btn" id="mobileClose"><i class="fas fa-times"></i></button>
+    <a href="../index.html">Home</a><a href="./about.html">About</a><a href="./products.html">Products</a>
+    <a href="./platforms.html">Platforms</a><a href="./insights.html">Insights</a><a href="./other-services.html">Services</a><a href="./support.html">Contact Us</a>
+    <a href="./open-account.html" class="btn btn-primary btn-lg" style="margin-top:16px">Open Account</a>
+</div>
+
+<!-- HERO -->
+<section class="products-hero">
+    <div class="hero-bg"><div class="hero-grid"></div></div>
+    <div class="hero-content">
+        <div class="section-tag" style="display:inline-flex;margin-bottom:20px;animation:fadeUp .8s ease"><i class="fas fa-th-large"></i> Product Ecosystem</div>
+        <h1>Investment Products<br>for <span class="gradient-text">Every Goal</span></h1>
+        <p class="hero-sub">From equity and derivatives to mutual funds and NRI services -- a complete suite of investment solutions backed by 30 years of trust.</p>
+        <div class="hero-ctas">
+            <a href="./open-account.html" class="btn btn-primary btn-lg">Start Investing <i class="fas fa-arrow-right"></i></a>
+            <a href="./platforms.html" class="btn btn-secondary btn-lg"><i class="fas fa-desktop"></i> Explore Platform</a>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PRODUCTS DETAILED SECTIONS            -->
+<!-- ══════════════════════════════════════ -->
+<section class="section bg-grad-1">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-cubes"></i> Our Products</div>
+            <h2 class="section-title">Comprehensive Investment<br>Solutions</h2>
+            <p class="section-subtitle">Explore our full range of products designed for every type of investor -- from beginners to seasoned professionals.</p>
+        </div>
+
+        <div class="product-detail-grid">
+
+            <!-- Equity Trading -->
+            <div class="card card-glow product-card reveal">
+                <div class="card-icon icon-blue"><i class="fas fa-chart-line"></i></div>
+                <h3>Equity Trading</h3>
+                <p class="product-desc">Trade on India's premier exchanges -- NSE and BSE -- with real-time market data, lightning-fast execution, and advanced analytical tools.</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> Direct NSE & BSE membership for best execution</li>
+                    <li><i class="fas fa-check"></i> Real-time streaming quotes & Level-2 data</li>
+                    <li><i class="fas fa-check"></i> Advanced charts with 100+ technical indicators</li>
+                    <li><i class="fas fa-check"></i> Cash, margin & delivery trading options</li>
+                    <li><i class="fas fa-check"></i> Research-backed stock recommendations</li>
+                </ul>
+                <a href="./open-account.html" class="btn btn-outline btn-sm">Start Trading <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Futures & Options -->
+            <div class="card card-glow product-card reveal">
+                <div class="card-icon icon-orange"><i class="fas fa-layer-group"></i></div>
+                <h3>Futures & Options</h3>
+                <p class="product-desc">Leverage sophisticated derivatives tools for hedging and speculation. Build multi-leg strategies with precision using our advanced platform.</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> Intuitive strategy builder for multi-leg trades</li>
+                    <li><i class="fas fa-check"></i> Real-time option chains with Greeks display</li>
+                    <li><i class="fas fa-check"></i> Delta, Gamma, Theta, Vega & IV analysis</li>
+                    <li><i class="fas fa-check"></i> Span margin calculator & exposure limits</li>
+                    <li><i class="fas fa-check"></i> Payoff charts & scenario analysis</li>
+                </ul>
+                <a href="./open-account.html" class="btn btn-outline btn-sm">Trade F&O <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- IPO & NFO -->
+            <div class="card card-glow product-card reveal">
+                <div class="card-icon icon-purple"><i class="fas fa-rocket"></i></div>
+                <h3>IPO & NFO</h3>
+                <p class="product-desc">Never miss a market debut. Apply for IPOs and NFOs seamlessly, track your allotment status, and stay ahead with grey market premium data.</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> One-click IPO application via UPI mandate</li>
+                    <li><i class="fas fa-check"></i> Real-time allotment status tracking</li>
+                    <li><i class="fas fa-check"></i> Grey Market Premium (GMP) tracking</li>
+                    <li><i class="fas fa-check"></i> NFO subscriptions with SIP options</li>
+                    <li><i class="fas fa-check"></i> IPO analysis reports & recommendations</li>
+                </ul>
+                <a href="./open-account.html" class="btn btn-outline btn-sm">Apply for IPOs <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Mutual Funds -->
+            <div class="card card-glow product-card reveal">
+                <div class="card-icon icon-green"><i class="fas fa-seedling"></i></div>
+                <h3>Mutual Funds</h3>
+                <p class="product-desc">Invest in direct mutual fund plans with zero commission. Build long-term wealth through SIPs, lump sum, and goal-based investing solutions.</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> Zero commission direct plans across AMCs</li>
+                    <li><i class="fas fa-check"></i> Flexible SIP with auto-debit facility</li>
+                    <li><i class="fas fa-check"></i> Goal-based investment planning tools</li>
+                    <li><i class="fas fa-check"></i> Fund comparison & performance analytics</li>
+                    <li><i class="fas fa-check"></i> Tax-saving ELSS funds with 80C benefits</li>
+                </ul>
+                <a href="./open-account.html" class="btn btn-outline btn-sm">Invest in MF <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- ETFs -->
+            <div class="card card-glow product-card reveal">
+                <div class="card-icon icon-cyan"><i class="fas fa-chart-pie"></i></div>
+                <h3>Exchange Traded Funds</h3>
+                <p class="product-desc">Access diversified, low-cost portfolios that trade like stocks. ETFs offer instant diversification across indices, gold, and sectoral themes.</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> Index ETFs -- Nifty 50, Nifty Next 50, Sensex</li>
+                    <li><i class="fas fa-check"></i> Gold & Silver ETFs for precious metal exposure</li>
+                    <li><i class="fas fa-check"></i> Sectoral & thematic ETFs</li>
+                    <li><i class="fas fa-check"></i> Low expense ratios vs active mutual funds</li>
+                    <li><i class="fas fa-check"></i> Real-time trading with intraday liquidity</li>
+                </ul>
+                <a href="./open-account.html" class="btn btn-outline btn-sm">Trade ETFs <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Commodities -->
+            <div class="card card-glow product-card reveal">
+                <div class="card-icon icon-gold"><i class="fas fa-coins"></i></div>
+                <h3>Commodities</h3>
+                <p class="product-desc">Trade precious metals, energy, and agricultural commodities on MCX. Diversify your portfolio beyond equities with commodity derivatives.</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> Gold, Silver, Crude Oil & Natural Gas</li>
+                    <li><i class="fas fa-check"></i> MCX membership with competitive margins</li>
+                    <li><i class="fas fa-check"></i> Extended trading hours (9 AM to 11:30 PM)</li>
+                    <li><i class="fas fa-check"></i> Real-time commodity news & price alerts</li>
+                    <li><i class="fas fa-check"></i> Commodity research & daily outlook reports</li>
+                </ul>
+                <a href="./open-account.html" class="btn btn-outline btn-sm">Trade Commodities <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Currency Derivatives -->
+            <div class="card card-glow product-card reveal">
+                <div class="card-icon icon-pink"><i class="fas fa-exchange-alt"></i></div>
+                <h3>Currency Derivatives</h3>
+                <p class="product-desc">Hedge your forex risk or trade currency pairs on NSE. Access USD/INR, EUR/INR, GBP/INR, and JPY/INR futures and options.</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> USD/INR, EUR/INR, GBP/INR, JPY/INR pairs</li>
+                    <li><i class="fas fa-check"></i> Currency futures & options on NSE</li>
+                    <li><i class="fas fa-check"></i> Hedging solutions for importers & exporters</li>
+                    <li><i class="fas fa-check"></i> Low margin requirements & competitive brokerage</li>
+                    <li><i class="fas fa-check"></i> Cross-currency pair trading available</li>
+                </ul>
+                <a href="./open-account.html" class="btn btn-outline btn-sm">Trade Currency <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- NRI Services -->
+            <div class="card card-glow product-card reveal">
+                <div class="card-icon icon-red"><i class="fas fa-globe-asia"></i></div>
+                <h3>NRI Services</h3>
+                <p class="product-desc">Invest in Indian markets from anywhere in the world. We offer seamless NRI trading with PIS account support and dedicated relationship managers.</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> NRE & NRO based trading accounts</li>
+                    <li><i class="fas fa-check"></i> Portfolio Investment Scheme (PIS) accounts</li>
+                    <li><i class="fas fa-check"></i> Dedicated NRI relationship manager</li>
+                    <li><i class="fas fa-check"></i> Remote account opening with e-KYC</li>
+                    <li><i class="fas fa-check"></i> Repatriation support & tax guidance</li>
+                </ul>
+                <a href="./open-account.html" class="btn btn-outline btn-sm">NRI Account <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Depository Services -->
+            <div class="card card-glow product-card reveal">
+                <div class="card-icon icon-blue"><i class="fas fa-shield-alt"></i></div>
+                <h3>Depository Services</h3>
+                <p class="product-desc">Secure your securities with NSDL depository participant services. Manage your demat holdings, pledging, and corporate actions effortlessly.</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> NSDL Depository Participant (DP ID: IN302113)</li>
+                    <li><i class="fas fa-check"></i> Free demat account with trading account</li>
+                    <li><i class="fas fa-check"></i> Online pledge / unpledge of securities</li>
+                    <li><i class="fas fa-check"></i> Corporate actions -- bonus, splits, dividends</li>
+                    <li><i class="fas fa-check"></i> E-DIS for off-market transfers</li>
+                </ul>
+                <a href="./open-account.html" class="btn btn-outline btn-sm">Open Demat <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- BROKERAGE PLANS                       -->
+<!-- ══════════════════════════════════════ -->
+<section class="section bg-navy-800">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-tags"></i> Brokerage Plans</div>
+            <h2 class="section-title">Transparent Pricing,<br>No Hidden Charges</h2>
+            <p class="section-subtitle">Choose the plan that fits your trading style. Upgrade or downgrade anytime.</p>
+        </div>
+
+        <div class="plans-grid">
+
+            <!-- Basic Plan -->
+            <div class="card card-glow plan-card reveal">
+                <div class="plan-name">Basic</div>
+                <div class="plan-price">0.30%<span> / trade</span></div>
+                <div class="plan-subtitle">Ideal for beginners & delivery investors</div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Equity Delivery: 0.30% per trade</li>
+                    <li><i class="fas fa-check"></i> Equity Intraday: 0.03% per trade</li>
+                    <li><i class="fas fa-check"></i> F&O: Flat Rs. 20 per order</li>
+                    <li><i class="fas fa-check"></i> Free demat account (AMC waived Yr 1)</li>
+                    <li><i class="fas fa-check"></i> Basic research reports</li>
+                    <li><i class="fas fa-check"></i> Email & chat support</li>
+                    <li><i class="fas fa-times"></i> Dedicated relationship manager</li>
+                    <li><i class="fas fa-times"></i> Priority order execution</li>
+                </ul>
+                <a href="./open-account.html" class="btn btn-outline btn-lg" style="width:100%">Get Started</a>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="card card-glow plan-card featured reveal">
+                <div class="plan-badge">Most Popular</div>
+                <div class="plan-name">Pro Trader</div>
+                <div class="plan-price">0.15%<span> / trade</span></div>
+                <div class="plan-subtitle">For active traders & F&O enthusiasts</div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Equity Delivery: 0.15% per trade</li>
+                    <li><i class="fas fa-check"></i> Equity Intraday: 0.02% per trade</li>
+                    <li><i class="fas fa-check"></i> F&O: Flat Rs. 15 per order</li>
+                    <li><i class="fas fa-check"></i> Free demat account (lifetime AMC waived)</li>
+                    <li><i class="fas fa-check"></i> Premium research & stock picks</li>
+                    <li><i class="fas fa-check"></i> Phone, email & priority chat support</li>
+                    <li><i class="fas fa-check"></i> Dedicated relationship manager</li>
+                    <li><i class="fas fa-times"></i> Custom API access</li>
+                </ul>
+                <a href="./open-account.html" class="btn btn-primary btn-lg" style="width:100%">Open Pro Account <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- HNI Plan -->
+            <div class="card card-glow plan-card reveal">
+                <div class="plan-name">HNI / Institutional</div>
+                <div class="plan-price">Custom<span></span></div>
+                <div class="plan-subtitle">Volume-based pricing for large portfolios</div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Customized brokerage rates</li>
+                    <li><i class="fas fa-check"></i> Volume-based tiered discounts</li>
+                    <li><i class="fas fa-check"></i> All segments: Equity, F&O, Commodity, Currency</li>
+                    <li><i class="fas fa-check"></i> Free demat with zero AMC</li>
+                    <li><i class="fas fa-check"></i> Exclusive research & advisory access</li>
+                    <li><i class="fas fa-check"></i> Dedicated RM & direct dealer line</li>
+                    <li><i class="fas fa-check"></i> Priority order execution</li>
+                    <li><i class="fas fa-check"></i> Custom API & algo trading support</li>
+                </ul>
+                <a href="./support.html" class="btn btn-outline btn-lg" style="width:100%">Contact Us</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- FINANCIAL CALCULATORS & TOOLS         -->
+<!-- ══════════════════════════════════════ -->
+<section class="section bg-grad-2">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-tag"><i class="fas fa-calculator"></i> Tools & Calculators</div>
+            <h2 class="section-title">Plan, Calculate<br>& Optimize</h2>
+            <p class="section-subtitle">Free financial tools to help you make informed investment decisions.</p>
+        </div>
+
+        <div class="calc-grid">
+
+            <div class="card card-glow calc-card reveal">
+                <div class="card-icon icon-green"><i class="fas fa-piggy-bank"></i></div>
+                <h3>SIP Calculator</h3>
+                <p>Estimate your wealth growth with systematic investment plans. Calculate future value based on monthly investment, tenure, and expected returns.</p>
+                <a href="#" class="btn btn-outline btn-sm">Calculate SIP <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="card card-glow calc-card reveal">
+                <div class="card-icon icon-orange"><i class="fas fa-receipt"></i></div>
+                <h3>Brokerage Calculator</h3>
+                <p>Know your exact trading costs upfront. Calculate brokerage, STT, GST, SEBI charges, and stamp duty for any trade before you execute.</p>
+                <a href="#" class="btn btn-outline btn-sm">Calculate Brokerage <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="card card-glow calc-card reveal">
+                <div class="card-icon icon-blue"><i class="fas fa-percentage"></i></div>
+                <h3>Margin Calculator</h3>
+                <p>Check required margins for F&O, currency, and commodity positions. Plan your capital allocation with SPAN and exposure margin details.</p>
+                <a href="#" class="btn btn-outline btn-sm">Check Margins <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="card card-glow calc-card reveal">
+                <div class="card-icon icon-purple"><i class="fas fa-chart-bar"></i></div>
+                <h3>Returns Estimator</h3>
+                <p>Project potential returns across asset classes. Compare lump sum vs SIP, factor in inflation, and visualize your wealth creation journey.</p>
+                <a href="#" class="btn btn-outline btn-sm">Estimate Returns <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CTA SECTION                           -->
+<!-- ══════════════════════════════════════ -->
+<section class="cta-section bg-navy-900">
+    <div class="container"><div class="cta-box reveal">
+        <h2>Ready to Start<br>Investing? <span class="gradient-text">Let's Go.</span></h2>
+        <p>Open a free demat and trading account in minutes. Access equities, derivatives, mutual funds, and more -- all on one platform.</p>
+        <div class="cta-btns">
+            <a href="./open-account.html" class="btn btn-primary btn-lg">Open Free Account <i class="fas fa-arrow-right"></i></a>
+            <a href="./support.html" class="btn btn-secondary btn-lg"><i class="fas fa-phone-volume"></i> Talk to an Expert</a>
+        </div>
+    </div></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="margin-bottom:4px"><div class="logo-mark">CS</div><div class="logo-name">Composite Securities</div></div>
+                <p>India's trusted stock broking firm since 1995. Equity, derivatives, mutual funds, and depository services with cutting-edge technology.</p>
+                <div class="footer-contact-line"><i class="fas fa-map-marker-alt"></i> 307, Kanchenjunga Building, 18 Barakhamba Road, CP, New Delhi - 110001</div>
+                <div class="footer-contact-line"><i class="fas fa-phone-volume"></i> 011-43739600</div>
+                <div class="footer-contact-line"><i class="fas fa-envelope"></i> support@composite.co.in</div>
+                <div class="footer-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+            </div>
+            <div class="footer-col"><h4>Products</h4><a href="./products.html">Equity Trading</a><a href="./products.html">Futures & Options</a><a href="./products.html">Mutual Funds</a><a href="./products.html">Commodities</a><a href="./products.html">Currency</a><a href="./products.html">IPO</a><a href="./products.html">Depository</a></div>
+            <div class="footer-col"><h4>Company</h4><a href="./about.html">About Us</a><a href="./about.html">Leadership</a><a href="./about.html">Compliance</a><a href="./support.html">Contact Us</a><a href="#">Partner With Us</a><a href="#">Careers</a></div>
+            <div class="footer-col"><h4>Resources</h4><a href="./insights.html">Research Reports</a><a href="./insights.html">Market News</a><a href="./insights.html">Learning Center</a><a href="./products.html">Calculators</a><a href="#">Stock Researcher</a><a href="./support.html">Downloads</a></div>
+            <div class="footer-col"><h4>Support</h4><a href="./support.html">Help Center</a><a href="./open-account.html">Account Opening</a><a href="./support.html">KYC Status</a><a href="./support.html">ReKYC</a><a href="./support.html">Investor Charter</a><a href="./support.html">Grievance Portal</a></div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-disclaimer"><strong>Disclaimer:</strong> Investments in securities market are subject to market risks. Read all related documents carefully before investing. Composite Securities Limited | SEBI Reg: INZ000278838 | NSE/BSE Member | NSDL DP ID: IN302113 | CIN: U67120DL1995PLC070883. Registered Office: 307, Kanchenjunga Building, 18 Barakhamba Road, Connaught Place, New Delhi - 110001.</div>
+            <div class="footer-bottom-row">
+                <span>© 2024 Composite Securities Limited. All rights reserved.</span>
+                <div class="footer-bottom-links"><a href="./support.html">Privacy Policy</a><a href="./support.html">Terms & Conditions</a><a href="./support.html">Disclaimer</a><a href="./support.html">Investor Complaints</a></div>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
