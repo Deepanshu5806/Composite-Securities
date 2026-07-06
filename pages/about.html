@@ -142,17 +142,32 @@
             .tl-content,.tl-item:nth-child(odd) .tl-content,.tl-item:nth-child(even) .tl-content{width:auto;margin-left:52px;margin-right:0}
         }
         @media(max-width:768px){
-            .about-hero{padding:96px 16px 32px;min-height:auto}
-            .about-hero-stats{gap:24px}
-            .leadership-grid{grid-template-columns:1fr}
+            .about-hero{padding:90px 16px 28px;min-height:auto}
+            .about-hero h1{font-size:clamp(28px,7vw,42px);letter-spacing:-1px}
+            .about-hero-sub{font-size:15px}
+            .about-hero-stats{gap:20px}
+            .ah-stat .num{font-size:28px}
+            .leadership-grid{grid-template-columns:1fr 1fr}
+            .leader-card{padding:24px 16px}
+            .leader-avatar{width:72px;height:72px}
             .exchange-logos-grid{grid-template-columns:repeat(2,1fr)}
             .story-visual{min-height:280px}
             .story-emblem{width:180px;height:180px}
             .story-float{display:none}
-            .charter-box{padding:28px}
+            .story-text h3{font-size:22px}
+            .charter-box{padding:20px}
+            .charter-content{gap:24px}
             .careers-perks{grid-template-columns:1fr}
             .story-highlights{grid-template-columns:1fr}
-            .duns-badge{flex-direction:column;text-align:center;padding:28px}
+            .duns-badge{flex-direction:column;text-align:center;padding:24px}
+            .reg-value{font-size:12px;word-break:break-all}
+            .reg-row{flex-direction:column;gap:4px;align-items:flex-start}
+            .compliance-card{padding:24px}
+            .tl-content{padding:20px}
+        }
+        @media(max-width:480px){
+            .leadership-grid{grid-template-columns:1fr}
+            .exchange-logos-grid{grid-template-columns:1fr 1fr}
         }
     </style>
     <script>
@@ -226,7 +241,11 @@
     <button class="close-btn" id="mobileClose"><i class="fas fa-times"></i></button>
     <a href="../index.html">Home</a><a href="about.html">About</a><a href="products.html">Products</a>
     <a href="platforms.html">Platforms</a><a href="insights.html">Insights</a><a href="other-services.html">Services</a><a href="support.html">Contact Us</a>
-    <a href="open-account.html" class="btn btn-primary btn-lg" style="margin-top:16px">Open Account</a>
+    <div class="mobile-nav-actions">
+        <button class="theme-toggle" aria-label="Toggle theme"><div class="toggle-thumb"><i class="fas fa-moon"></i></div></button>
+        <button class="nav-login">Client Login</button>
+    </div>
+    <a href="open-account.html" class="btn btn-primary btn-lg">Open Account</a>
 </div>
 
 <!-- HERO -->

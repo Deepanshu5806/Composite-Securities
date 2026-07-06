@@ -181,10 +181,13 @@
             .outlook-left{border-right:none;border-bottom:1px solid var(--glass-border)}
         }
         @media(max-width:768px){
-            .insights-hero{padding:96px 16px 28px}
+            .insights-hero{padding:90px 16px 28px;min-height:auto}
+            .insights-hero h1{font-size:clamp(28px,7vw,42px);letter-spacing:-1px}
+            .insights-hero .hero-sub{font-size:15px}
             .news-grid,.reports-grid,.ipo-grid,.learn-grid,.blog-grid{grid-template-columns:1fr}
             .subscribe-form{flex-direction:column}
             .outlook-levels{grid-template-columns:1fr}
+            .subscribe-box h2{font-size:clamp(24px,6vw,36px)}
         }
     </style>
     <script>
@@ -258,7 +261,11 @@
     <button class="close-btn" id="mobileClose"><i class="fas fa-times"></i></button>
     <a href="../index.html">Home</a><a href="about.html">About</a><a href="products.html">Products</a>
     <a href="platforms.html">Platforms</a><a href="insights.html">Insights</a><a href="other-services.html">Services</a><a href="support.html">Contact Us</a>
-    <a href="open-account.html" class="btn btn-primary btn-lg" style="margin-top:16px">Open Account</a>
+    <div class="mobile-nav-actions">
+        <button class="theme-toggle" aria-label="Toggle theme"><div class="toggle-thumb"><i class="fas fa-moon"></i></div></button>
+        <button class="nav-login">Client Login</button>
+    </div>
+    <a href="open-account.html" class="btn btn-primary btn-lg">Open Account</a>
 </div>
 
 <!-- ==================== HERO ==================== -->
